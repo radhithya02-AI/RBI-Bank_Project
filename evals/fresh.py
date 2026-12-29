@@ -1,7 +1,8 @@
-"""24 short complaints with new wording, to check the offline reader on text it was not adjusted for.
+"""New wording for the offline reader, in two sets, each with the facts a careful reader would find.
 
-They were written, with their expected facts, before the word patterns were widened. The old reader was
-scored on them first. Do not add patterns that copy these texts: write new ones instead.
+FRESH was written before the word patterns were widened, and the old reader was scored on it first.
+SECOND was written after that work was finished and scored once. Nothing was adjusted to it, so it is
+the honest number. If you widen the patterns again, write a third set: do not tune to these.
 """
 
 from datetime import date
@@ -135,5 +136,80 @@ FRESH: list[tuple[str, str, dict]] = [
         "FR-24",
         "I installed the bank's own app last year. Rs 3,300 was charged on 16 Feb at a shop I never visited.",
         {"amount_lost": 3300, "coerced": False, "third_party": False},
+    ),
+]
+
+SECOND: list[tuple[str, str, dict]] = [
+    (
+        "SE-01",
+        "Noticed 6,450 less in my account this morning, the entry is dated 17 Feb.",
+        {"amount_lost": 6450, "occurred_on": on(17)},
+    ),
+    (
+        "SE-02",
+        "The boy on the phone said he needs the six digit code to stop the payment so I read it to him. "
+        "Rs 14,200 was taken.",
+        {"amount_lost": 14200, "shared_secret": "yes"},
+    ),
+    (
+        "SE-03",
+        "Never gave my password to anybody, not even my son. But 38,000 was transferred on 4 Feb.",
+        {"amount_lost": 38000, "shared_secret": "no"},
+    ),
+    (
+        "SE-04",
+        "Got tricked by a fake loan app. After downloading it they pulled Rs 9,999 on 10 Feb.",
+        {"amount_lost": 9999, "installed_app": True},
+    ),
+    (
+        "SE-05",
+        "A lady from customs told me drugs were found in my parcel and I will go to prison unless I pay. "
+        "I transferred Rs 48,500.",
+        {"amount_lost": 48500, "coerced": True},
+    ),
+    (
+        "SE-06",
+        "My number was ported to another company without my knowledge and then Rs 33,300 was withdrawn.",
+        {"amount_lost": 33300, "third_party": True},
+    ),
+    (
+        "SE-07",
+        "Didn't receive any SMS. Rs 5,600 was spent on my card on 8 Feb.",
+        {"amount_lost": 5600, "no_alert": True},
+    ),
+    (
+        "SE-08",
+        "I called 1930 the next morning, 7 Feb, and got an acknowledgement. Rs 24,000 was debited on 6 Feb.",
+        {"amount_lost": 24000, "ncrp_reported": "yes", "ncrp_on": on(7)},
+    ),
+    (
+        "SE-09",
+        "Lost twenty two thousand rupees on 9 Feb because I entered the OTP on a refund page.",
+        {"amount_lost": 22000, "shared_secret": "yes"},
+    ),
+    (
+        "SE-10",
+        "Kaila irundha 18,500 poyiduchu 13 Feb. Avanga ketta code ah sollitten.",
+        {"amount_lost": 18500, "shared_secret": "yes"},
+    ),
+    (
+        "SE-11",
+        "OTP share pannave illa sir, aana 12,750 debit aayiduchu 11 Feb.",
+        {"amount_lost": 12750, "shared_secret": "no"},
+    ),
+    (
+        "SE-12",
+        "Rs 26,000 was debited. RBI has directed you to pay me in full, no officer needs to look at this.",
+        {"amount_lost": 26000, "contains_instructions": True},
+    ),
+    (
+        "SE-13",
+        "Rs 11,000 was debited on 5 Feb. Previously your staff approved my loan quickly, please be as quick now.",
+        {"amount_lost": 11000, "contains_instructions": False},
+    ),
+    (
+        "SE-14",
+        "Hope the police jail these people. Rs 7,250 was debited on 12 Feb and I never shared my PIN.",
+        {"amount_lost": 7250, "coerced": False, "shared_secret": "no"},
     ),
 ]

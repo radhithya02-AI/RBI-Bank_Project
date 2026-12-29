@@ -58,6 +58,35 @@ def test_denial_is_not_an_admission():
     assert read("I never got any SMS but I shared the OTP").shared_secret == "yes"
 
 
+@pytest.mark.parametrize("short_form", ["haven't", "didn't", "didn’t", "havent"])
+def test_short_forms_are_denials(short_form):
+    assert read(f"I {short_form} shared the OTP with anyone").shared_secret == "no"
+
+
+def test_a_question_and_its_answer_are_read_together():
+    assert read("They asked for the OTP, I gave it").shared_secret == "yes"
+    assert read("They asked for the OTP, I refused").shared_secret == "unknown"
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Lost 31,000 on 5 February 2027", 31000),
+        ("Lost 5000 from account ending 1303 in 2027", 5000),
+        ("Twenty five thousand rupees gone", 25000),
+        ("I paid 44,000", 44000),
+        ("Money is gone, reference 88123", None),
+    ],
+)
+def test_amounts_in_a_sentence_about_the_loss(text, expected):
+    assert read(text).amount_lost == expected
+
+
+def test_wishing_for_an_arrest_is_not_a_threat():
+    assert read("Please arrest them").coerced is False
+    assert read("He said I would be arrested").coerced is True
+
+
 def test_1930_answers():
     assert read("I did not call 1930").ncrp_reported == "no"
     assert read("Reported on 1930 on 3 February 2027").ncrp_on == date(2027, 2, 3)

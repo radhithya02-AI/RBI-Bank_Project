@@ -7,6 +7,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from evals import reading
 from evals.run import CASES, RESULTS
 from evals.score import Score, score
 
@@ -71,6 +72,7 @@ def main() -> None:
     parts = [INTRO]
     offline, live = RESULTS / "offline.json", RESULTS / "live.json"
     parts.append(section("Offline mode, the default", json.loads(offline.read_text())))
+    parts.append(reading.section())
     parts.append(
         section("Live mode, with an AI model", json.loads(live.read_text())) if live.exists() else NOT_RUN
     )

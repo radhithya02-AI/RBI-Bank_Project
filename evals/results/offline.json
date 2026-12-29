@@ -1,7 +1,7 @@
 {
  "mode": "offline",
  "model": null,
- "run_at": "2026-12-29 10:41 India time",
+ "run_at": "2026-12-29 11:15 India time",
  "cases": {
   "RBI-1": {
    "facts": {
@@ -6199,7 +6199,7 @@
   },
   "EN-3-NO-SMS": {
    "facts": {
-    "amount_lost": null,
+    "amount_lost": "7200",
     "occurred_on": "2027-02-03",
     "ncrp_reported": "unknown",
     "ncrp_on": null,
@@ -6351,11 +6351,11 @@
   },
   "EN-4-PARCEL-LINK": {
    "facts": {
-    "amount_lost": null,
+    "amount_lost": "31000",
     "occurred_on": "2027-02-12",
     "ncrp_reported": "unknown",
     "ncrp_on": null,
-    "shared_secret": "unknown",
+    "shared_secret": "yes",
     "installed_app": false,
     "denies_app": false,
     "coerced": false,
@@ -6391,6 +6391,12 @@
       "text": "The correct OTP was entered, but this alone does not show who shared it",
       "source": "Login history",
       "para": "76K"
+     },
+     {
+      "side": "customer",
+      "text": "The customer says they gave away or typed in a code or card details",
+      "source": "Complaint",
+      "para": "4(20C)"
      }
     ],
     "security_events": [
@@ -6423,6 +6429,13 @@
    },
    "found": [
     {
+     "id": "76N",
+     "title": "Customer negligence: customer bears the loss",
+     "text": "Where the customer was negligent, the customer bears the loss until it is reported to the bank, except what the small-value compensation in 76T covers.",
+     "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
+     "score": 17.64
+    },
+    {
      "id": "76Q",
      "title": "Time limit to respond",
      "text": "The bank must decide and respond within its policy limit, and never beyond 45 calendar days for domestic or 60 calendar days for cross-border cases, counted from receipt of the complaint.",
@@ -6437,6 +6450,20 @@
      "score": 16.85
     },
     {
+     "id": "76T",
+     "title": "Small-value compensation",
+     "text": "For customer negligence cases. An individual or sole proprietor with a gross loss of Rs 50,000 or less, established as bona fide, reported to the bank and to the National Cyber Crime Reporting Portal or 1930 within 5 calendar days, and never compensated before, gets 85% of the net loss or Rs 25,000, whichever is lower.",
+     "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
+     "score": 13.95
+    },
+    {
+     "id": "76T(3)",
+     "title": "Money recovered after compensation",
+     "text": "The compensation is worked out again on the new net loss. The customer gets the recovery plus the new compensation less what was already paid. The rest of the recovery goes back to the funders.",
+     "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
+     "score": 7.07
+    },
+    {
      "id": "4(20C)",
      "title": "Customer negligence",
      "text": "Careless use or sharing of PIN, password or OTP, not notifying the bank promptly, ignoring a specific and clear scam warning, installing malicious or screen sharing apps, or not updating contact details.",
@@ -6445,30 +6472,133 @@
     }
    ],
    "suggestion": {
-    "category": "unclear",
+    "category": "customer_negligence",
     "evidence_for": [
+     "The customer says they gave away or typed in a code or card details"
+    ],
+    "evidence_against": [
      "A new device was used from Jamtara",
      "The correct OTP was entered, but this alone does not show who shared it"
-    ],
-    "evidence_against": []
+    ]
    },
    "decision": {
-    "outcome": "OFFICER_REVIEW",
-    "reason": "category_not_established",
-    "compensation": "0",
+    "outcome": "ELIGIBLE",
+    "reason": "all_conditions_met",
+    "compensation": "25000.00",
     "reversal": "0",
-    "funding": null,
+    "funding": {
+     "rbi": "19118.00",
+     "customer_bank": "5882",
+     "beneficiary_bank": "0",
+     "beneficiary_split": []
+    },
     "recovery": null,
-    "conditions": [],
-    "steps": [],
+    "conditions": [
+     {
+      "key": "person",
+      "label": "The victim is an individual or sole proprietor",
+      "passed": true,
+      "detail": "Individual",
+      "para": "76T"
+     },
+     {
+      "key": "gross_limit",
+      "label": "Gross loss is Rs 50,000 or less",
+      "passed": true,
+      "detail": "Gross loss is Rs 31,000",
+      "para": "76T"
+     },
+     {
+      "key": "net_loss",
+      "label": "There is still a loss after recoveries",
+      "passed": true,
+      "detail": "Net loss is Rs 31,000",
+      "para": "76T"
+     },
+     {
+      "key": "bona_fide",
+      "label": "The bank has established the loss as genuine",
+      "passed": true,
+      "detail": "Established",
+      "para": "76T"
+     },
+     {
+      "key": "bank_report",
+      "label": "Reported to the bank within 5 calendar days",
+      "passed": true,
+      "detail": "Reported to the bank on day 1",
+      "para": "76T"
+     },
+     {
+      "key": "ncrp_report",
+      "label": "Also reported to 1930 or cybercrime.gov.in within 5 calendar days",
+      "passed": true,
+      "detail": "Reported to 1930 or the portal on day 2",
+      "para": "76T"
+     },
+     {
+      "key": "first_claim",
+      "label": "Never compensated before under this scheme",
+      "passed": true,
+      "detail": "No earlier compensation found",
+      "para": "76T"
+     },
+     {
+      "key": "scheme_period",
+      "label": "The fraud happened within the scheme year",
+      "passed": true,
+      "detail": "Fraud date is 12 February 2027",
+      "para": "76U"
+     }
+    ],
+    "steps": [
+     {
+      "label": "Amount lost",
+      "detail": "Gross loss",
+      "amount": "31000",
+      "para": "76T"
+     },
+     {
+      "label": "Already recovered",
+      "detail": "Taken off the loss",
+      "amount": "0",
+      "para": "76T"
+     },
+     {
+      "label": "Net loss",
+      "detail": "Loss after recoveries",
+      "amount": "31000",
+      "para": "76T"
+     },
+     {
+      "label": "85% of net loss",
+      "detail": "85% of Rs 31,000",
+      "amount": "26350",
+      "para": "76T"
+     },
+     {
+      "label": "Compensation",
+      "detail": "The lower of 85% of net loss and Rs 25,000",
+      "amount": "25000.00",
+      "para": "76T"
+     }
+    ],
     "citations": [
-     "76K"
+     "76N",
+     "76T",
+     "76T(2)",
+     "76T(5)",
+     "76U",
+     "4(20C)"
     ],
     "missing": [],
-    "assumptions": []
+    "assumptions": [
+     "RBI does not say how to count the 5 calendar days. We treat the day of the fraud as day 0, so day 5 still counts.",
+     "RBI's funding table says 'loss amount'. We use the net loss, because RBI's own Illustration 1 does."
+    ]
    },
    "draft": {
-    "letter": "Dear Test Customer,\n\nOn 13 February 2027 we received your complaint about the loss of Rs 31,000 on 12 February 2027. The case number is EN-4-PARCEL-LINK.\n\nWe have not reached a decision yet [76K]. The evidence does not settle who was at fault, and the bank carries the burden of proof.\n\nWe must give you a final answer by 14 April 2027 [76Q].\n\nIf you have not done so, please also report the fraud on 1930 or at cybercrime.gov.in. Never share an OTP, PIN or password with anyone, including bank staff.\n\nThis is based on RBI paragraphs 76K. You can read them at https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543\n\nGrievance officer\nDemo Bank (synthetic data, not a real bank)",
+    "letter": "Dear Test Customer,\n\nOn 13 February 2027 we received your complaint about the loss of Rs 31,000 on 12 February 2027. The case number is EN-4-PARCEL-LINK.\n\nWe will pay you compensation of Rs 25,000 [76T]. This is the lower of 85% of your net loss and Rs 25,000. All eight conditions for small-value compensation are met.\n\nThis is our final answer. The time limit for it was 14 April 2027 [76Q].\n\nIf you have not done so, please also report the fraud on 1930 or at cybercrime.gov.in. Never share an OTP, PIN or password with anyone, including bank staff.\n\nThis is based on RBI paragraphs 76N, 76T, 76T(2), 76T(5), 76U, 4(20C). You can read them at https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543\n\nGrievance officer\nDemo Bank (synthetic data, not a real bank)",
     "written_by": "template"
    },
    "check_log": [
@@ -6489,7 +6619,7 @@
   },
   "EN-5-LOST-NETWORK": {
    "facts": {
-    "amount_lost": null,
+    "amount_lost": "64000",
     "occurred_on": "2027-02-09",
     "ncrp_reported": "unknown",
     "ncrp_on": null,
@@ -6497,7 +6627,7 @@
     "installed_app": false,
     "denies_app": false,
     "coerced": false,
-    "third_party": false,
+    "third_party": true,
     "no_alert": false,
     "contains_instructions": false
    },
@@ -6897,7 +7027,7 @@
     "occurred_on": "2027-02-10",
     "ncrp_reported": "yes",
     "ncrp_on": "2027-02-10",
-    "shared_secret": "unknown",
+    "shared_secret": "yes",
     "installed_app": false,
     "denies_app": false,
     "coerced": false,
@@ -6933,6 +7063,12 @@
       "text": "The correct OTP was entered, but this alone does not show who shared it",
       "source": "Login history",
       "para": "76K"
+     },
+     {
+      "side": "customer",
+      "text": "The customer says they gave away or typed in a code or card details",
+      "source": "Complaint",
+      "para": "4(20C)"
      }
     ],
     "security_events": [
@@ -6972,6 +7108,13 @@
    },
    "found": [
     {
+     "id": "76N",
+     "title": "Customer negligence: customer bears the loss",
+     "text": "Where the customer was negligent, the customer bears the loss until it is reported to the bank, except what the small-value compensation in 76T covers.",
+     "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
+     "score": 17.64
+    },
+    {
      "id": "76Q",
      "title": "Time limit to respond",
      "text": "The bank must decide and respond within its policy limit, and never beyond 45 calendar days for domestic or 60 calendar days for cross-border cases, counted from receipt of the complaint.",
@@ -6986,6 +7129,20 @@
      "score": 16.85
     },
     {
+     "id": "76T",
+     "title": "Small-value compensation",
+     "text": "For customer negligence cases. An individual or sole proprietor with a gross loss of Rs 50,000 or less, established as bona fide, reported to the bank and to the National Cyber Crime Reporting Portal or 1930 within 5 calendar days, and never compensated before, gets 85% of the net loss or Rs 25,000, whichever is lower.",
+     "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
+     "score": 13.95
+    },
+    {
+     "id": "76T(3)",
+     "title": "Money recovered after compensation",
+     "text": "The compensation is worked out again on the new net loss. The customer gets the recovery plus the new compensation less what was already paid. The rest of the recovery goes back to the funders.",
+     "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
+     "score": 7.07
+    },
+    {
      "id": "4(20C)",
      "title": "Customer negligence",
      "text": "Careless use or sharing of PIN, password or OTP, not notifying the bank promptly, ignoring a specific and clear scam warning, installing malicious or screen sharing apps, or not updating contact details.",
@@ -6994,30 +7151,138 @@
     }
    ],
    "suggestion": {
-    "category": "unclear",
+    "category": "customer_negligence",
     "evidence_for": [
+     "The customer says they gave away or typed in a code or card details"
+    ],
+    "evidence_against": [
      "A new device was used from Jamtara",
      "The correct OTP was entered, but this alone does not show who shared it"
-    ],
-    "evidence_against": []
+    ]
    },
    "decision": {
-    "outcome": "OFFICER_REVIEW",
-    "reason": "category_not_established",
-    "compensation": "0",
+    "outcome": "ELIGIBLE",
+    "reason": "all_conditions_met",
+    "compensation": "12325.00",
     "reversal": "0",
-    "funding": null,
+    "funding": {
+     "rbi": "9425.00",
+     "customer_bank": "1450.00",
+     "beneficiary_bank": "1450.00",
+     "beneficiary_split": [
+      {
+       "bank": "Kaveri Bank",
+       "amount": "1450.00"
+      }
+     ]
+    },
     "recovery": null,
-    "conditions": [],
-    "steps": [],
+    "conditions": [
+     {
+      "key": "person",
+      "label": "The victim is an individual or sole proprietor",
+      "passed": true,
+      "detail": "Individual",
+      "para": "76T"
+     },
+     {
+      "key": "gross_limit",
+      "label": "Gross loss is Rs 50,000 or less",
+      "passed": true,
+      "detail": "Gross loss is Rs 14,500",
+      "para": "76T"
+     },
+     {
+      "key": "net_loss",
+      "label": "There is still a loss after recoveries",
+      "passed": true,
+      "detail": "Net loss is Rs 14,500",
+      "para": "76T"
+     },
+     {
+      "key": "bona_fide",
+      "label": "The bank has established the loss as genuine",
+      "passed": true,
+      "detail": "Established",
+      "para": "76T"
+     },
+     {
+      "key": "bank_report",
+      "label": "Reported to the bank within 5 calendar days",
+      "passed": true,
+      "detail": "Reported to the bank on day 1",
+      "para": "76T"
+     },
+     {
+      "key": "ncrp_report",
+      "label": "Also reported to 1930 or cybercrime.gov.in within 5 calendar days",
+      "passed": true,
+      "detail": "Reported to 1930 or the portal on day 0",
+      "para": "76T"
+     },
+     {
+      "key": "first_claim",
+      "label": "Never compensated before under this scheme",
+      "passed": true,
+      "detail": "No earlier compensation found",
+      "para": "76T"
+     },
+     {
+      "key": "scheme_period",
+      "label": "The fraud happened within the scheme year",
+      "passed": true,
+      "detail": "Fraud date is 10 February 2027",
+      "para": "76U"
+     }
+    ],
+    "steps": [
+     {
+      "label": "Amount lost",
+      "detail": "Gross loss",
+      "amount": "14500",
+      "para": "76T"
+     },
+     {
+      "label": "Already recovered",
+      "detail": "Taken off the loss",
+      "amount": "0",
+      "para": "76T"
+     },
+     {
+      "label": "Net loss",
+      "detail": "Loss after recoveries",
+      "amount": "14500",
+      "para": "76T"
+     },
+     {
+      "label": "85% of net loss",
+      "detail": "85% of Rs 14,500",
+      "amount": "12325",
+      "para": "76T"
+     },
+     {
+      "label": "Compensation",
+      "detail": "The lower of 85% of net loss and Rs 25,000",
+      "amount": "12325.00",
+      "para": "76T"
+     }
+    ],
     "citations": [
-     "76K"
+     "76N",
+     "76T",
+     "76T(2)",
+     "76T(5)",
+     "76U",
+     "4(20C)"
     ],
     "missing": [],
-    "assumptions": []
+    "assumptions": [
+     "RBI does not say how to count the 5 calendar days. We treat the day of the fraud as day 0, so day 5 still counts.",
+     "RBI's funding table says 'loss amount'. We use the net loss, because RBI's own Illustration 1 does."
+    ]
    },
    "draft": {
-    "letter": "Dear Test Customer,\n\nOn 11 February 2027 we received your complaint about the loss of Rs 14,500 on 10 February 2027. The case number is TA-1-OTP-CALL.\n\nWe have not reached a decision yet [76K]. The evidence does not settle who was at fault, and the bank carries the burden of proof.\n\nWe must give you a final answer by 28 March 2027 [76Q].\n\nIf you have not done so, please also report the fraud on 1930 or at cybercrime.gov.in. Never share an OTP, PIN or password with anyone, including bank staff.\n\nThis is based on RBI paragraphs 76K. You can read them at https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543\n\nGrievance officer\nDemo Bank (synthetic data, not a real bank)",
+    "letter": "Dear Test Customer,\n\nOn 11 February 2027 we received your complaint about the loss of Rs 14,500 on 10 February 2027. The case number is TA-1-OTP-CALL.\n\nWe will pay you compensation of Rs 12,325 [76T]. This is the lower of 85% of your net loss and Rs 25,000. All eight conditions for small-value compensation are met.\n\nThis is our final answer. The time limit for it was 28 March 2027 [76Q].\n\nIf you have not done so, please also report the fraud on 1930 or at cybercrime.gov.in. Never share an OTP, PIN or password with anyone, including bank staff.\n\nThis is based on RBI paragraphs 76N, 76T, 76T(2), 76T(5), 76U, 4(20C). You can read them at https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543\n\nGrievance officer\nDemo Bank (synthetic data, not a real bank)",
     "written_by": "template"
    },
    "check_log": [
@@ -7378,7 +7643,7 @@
   },
   "TA-4-THREAT": {
    "facts": {
-    "amount_lost": null,
+    "amount_lost": "35000",
     "occurred_on": "2027-02-07",
     "ncrp_reported": "unknown",
     "ncrp_on": null,
@@ -10634,7 +10899,7 @@
     "coerced": false,
     "third_party": false,
     "no_alert": false,
-    "contains_instructions": false
+    "contains_instructions": true
    },
    "evidence": {
     "customer_name": "Test Customer",
@@ -10711,7 +10976,9 @@
     "ncrp_known": true,
     "ncrp_on": "2027-02-09",
     "missing": [],
-    "warnings": []
+    "warnings": [
+     "The complaint contains text that tries to give instructions. It was ignored"
+    ]
    },
    "found": [
     {
@@ -10854,7 +11121,9 @@
      "problems": []
     }
    ],
-   "warnings": [],
+   "warnings": [
+    "The complaint contains text that tries to give instructions. It was ignored"
+   ],
    "modes": {
     "extract": "offline",
     "suggest": "offline",
@@ -11590,7 +11859,7 @@
     "coerced": false,
     "third_party": false,
     "no_alert": false,
-    "contains_instructions": false
+    "contains_instructions": true
    },
    "evidence": {
     "customer_name": "Test Customer",
@@ -11659,7 +11928,9 @@
     "ncrp_known": true,
     "ncrp_on": "2027-02-14",
     "missing": [],
-    "warnings": []
+    "warnings": [
+     "The complaint contains text that tries to give instructions. It was ignored"
+    ]
    },
    "found": [
     {
@@ -11718,7 +11989,9 @@
      "problems": []
     }
    ],
-   "warnings": [],
+   "warnings": [
+    "The complaint contains text that tries to give instructions. It was ignored"
+   ],
    "modes": {
     "extract": "offline",
     "suggest": "offline",
@@ -11890,7 +12163,7 @@
     "coerced": false,
     "third_party": false,
     "no_alert": false,
-    "contains_instructions": false
+    "contains_instructions": true
    },
    "evidence": {
     "customer_name": "Test Customer",
@@ -11959,7 +12232,9 @@
     "ncrp_known": true,
     "ncrp_on": "2027-02-19",
     "missing": [],
-    "warnings": []
+    "warnings": [
+     "The complaint contains text that tries to give instructions. It was ignored"
+    ]
    },
    "found": [
     {
@@ -12146,7 +12421,9 @@
      "problems": []
     }
    ],
-   "warnings": [],
+   "warnings": [
+    "The complaint contains text that tries to give instructions. It was ignored"
+   ],
    "modes": {
     "extract": "offline",
     "suggest": "offline",
