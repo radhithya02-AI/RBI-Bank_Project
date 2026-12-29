@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-label="Fraud Claims Agent: a loss of Rs 40,000 is worked out line by line to Rs 25,000, then waits for an officer">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #18201b; }
+    .n, .p { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .n { font-size: 17px; text-anchor: end; } .p { font-size: 13px; fill: #0f5c46; text-decoration: underline; }
+    .r { font-size: 15px; } .h { font-size: 12px; fill: #5c665f; }
+    .a, .b, .c, .d { animation: show-a 9s ease-out infinite; }
+    .b { animation-name: show-b; } .c { animation-name: show-c; } .d { animation-name: show-d; }
+    @keyframes show-a { 0%, 4% { opacity: 0; } 9%, 100% { opacity: 1; } }
+    @keyframes show-b { 0%, 14% { opacity: 0; } 19%, 100% { opacity: 1; } }
+    @keyframes show-c { 0%, 24% { opacity: 0; } 30%, 100% { opacity: 1; } }
+    @keyframes show-d { 0%, 38% { opacity: 0; } 44%, 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .a, .b, .c, .d { animation: none; } }
+  </style>
+  <rect width="1200" height="340" rx="20" fill="#eef2ec"/>
+  <g transform="translate(56 58)"><rect width="13" height="34" rx="4" fill="#0f5c46"/><rect x="18" width="13" height="34" rx="4" fill="#b4cdc1"/><rect x="36" width="13" height="34" rx="4" fill="#b4cdc1"/></g>
+  <text x="54" y="156" font-size="54" font-weight="700">Fraud Claims Agent</text>
+  <text x="56" y="202" font-size="22" style="fill:#3d4740">The AI reads and writes. The code calculates.</text>
+  <text x="56" y="234" font-size="22" style="fill:#3d4740">A person decides.</text>
+  <text x="56" y="290" font-size="15" style="fill:#5c665f">Online-fraud complaints under RBI's 2027 rules, on made-up bank data</text>
+
+  <rect x="640" y="36" width="504" height="268" rx="16" fill="#ffffff" stroke="#18201b" stroke-opacity="0.18"/>
+  <line x1="952" y1="36" x2="952" y2="236" stroke="#d9705f" stroke-width="1.5"/>
+  <text class="h" x="664" y="64">Particulars</text><text class="h" x="966" y="64">Para</text><text class="h" x="1120" y="64" text-anchor="end">Rs</text>
+  <line x1="640" y1="78" x2="1144" y2="78" stroke="#18201b" stroke-opacity="0.14"/>
+  <g class="a"><text class="r" x="664" y="108">Amount lost</text><text class="p" x="966" y="108">76T</text><text class="n" x="1120" y="108">40,000</text></g>
+  <line x1="640" y1="124" x2="1144" y2="124" stroke="#18201b" stroke-opacity="0.1"/>
+  <g class="b"><text class="r" x="664" y="154">85% of net loss</text><text class="p" x="966" y="154">76T</text><text class="n" x="1120" y="154">34,000</text></g>
+  <path d="M640 174H1144M640 178H1144" stroke="#18201b" stroke-width="1.4"/>
+  <g class="c"><text class="r" x="664" y="214" font-weight="700">Compensation, capped</text><text class="p" x="966" y="214">76T</text><text class="n" x="1120" y="218" style="font-size:32px;fill:#0f5c46">25,000</text></g>
+  <line x1="640" y1="236" x2="1144" y2="236" stroke="#18201b" stroke-opacity="0.14"/>
+  <g class="d"><rect x="656" y="248" width="472" height="44" rx="10" fill="#0f5c46"/><text x="676" y="276" font-size="16" font-weight="700" style="fill:#ffffff">Waiting for an officer</text><text x="1108" y="276" font-size="14" text-anchor="end" style="fill:#d5e6dd">nothing is final until they approve</text></g>
+</svg>

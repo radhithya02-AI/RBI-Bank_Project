@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-label="A complaint is masked and stored, the agent reads facts, collects evidence through MCP tools and asks the rules engine for amounts and dates; the letter is checked, then the case stops until an officer decides; every step goes to an audit log">
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #18201b; }
+    .t { font-size: 17px; font-weight: 700; } .s { font-size: 13px; fill: #515b54; } .l { font-size: 12px; fill: #3d4740; }
+    .box { fill: #ffffff; stroke: #18201b; stroke-opacity: 0.2; } .w { fill: #ffffff; } .g { fill: #d5e6dd; }
+    .line { stroke: #5c665f; stroke-width: 2; fill: none; marker-end: url(#a); }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5c665f"/></marker></defs>
+  <rect width="1200" height="640" rx="20" fill="#eef2ec"/>
+
+  <rect class="box" x="40" y="40" width="270" height="100" rx="12"/>
+  <text class="t" x="60" y="76">Public checker</text><text class="s" x="60" y="100">questions only, no AI</text><text class="s" x="60" y="120">nothing is saved</text>
+  <rect class="box" x="465" y="40" width="270" height="100" rx="12"/>
+  <text class="t" x="485" y="76">Complaint</text><text class="s" x="485" y="100">English or Tanglish</text><text class="s" x="485" y="120">OTPs and card numbers hidden first</text>
+  <rect class="box" x="890" y="40" width="270" height="100" rx="12"/>
+  <text class="t" x="910" y="76">Claude, optional</text><text class="s" x="910" y="100">reads the text, drafts the letter</text><text class="s" x="910" y="120">offline word patterns otherwise</text>
+
+  <rect class="box" x="40" y="240" width="270" height="120" rx="12" style="fill:#18201b"/>
+  <text class="t w" x="60" y="278">Rules engine</text><text class="s g" x="60" y="302">plain Python, no AI</text><text class="s g" x="60" y="322">all amounts, dates and eligibility</text><text class="s g" x="60" y="342">cites the RBI paragraph</text>
+  <rect x="465" y="240" width="270" height="120" rx="12" fill="#0f5c46"/>
+  <text class="t w" x="485" y="278">Agent (LangGraph)</text><text class="s g" x="485" y="302">facts, evidence, rules, draft, check</text><text class="s g" x="485" y="322">cannot decide, approve or pay</text><text class="s g" x="485" y="342">survives a restart</text>
+  <rect class="box" x="890" y="240" width="270" height="120" rx="12"/>
+  <text class="t" x="910" y="278">MCP bank tools</text><text class="s" x="910" y="302">payments, SMS alerts, logins</text><text class="s" x="910" y="322">customer record, earlier claims</text><text class="s" x="910" y="342">all of it made up</text>
+
+  <rect class="box" x="40" y="480" width="270" height="100" rx="12"/>
+  <text class="t" x="60" y="516">Audit log</text><text class="s" x="60" y="540">every step, only ever added to</text><text class="s" x="60" y="560">names the agent or the officer</text>
+  <rect x="465" y="460" width="270" height="120" rx="12" fill="#ffffff" stroke="#0f5c46" stroke-width="4"/>
+  <text class="t" x="485" y="498">Officer decides</text><text class="s" x="485" y="522">approve, edit, ask or reject</text><text class="s" x="485" y="542">confirms who was at fault</text><text class="s" x="485" y="562">the only way to close a case</text>
+  <rect class="box" x="890" y="480" width="270" height="100" rx="12"/>
+  <text class="t" x="910" y="516">Letter to the customer</text><text class="s" x="910" y="540">result, reason, paragraph</text><text class="s" x="910" y="560">sent only after approval</text>
+
+  <path class="line" d="M175 140V238"/><text class="l" x="186" y="194">answers</text>
+  <path class="line" d="M600 140V238"/><text class="l" x="611" y="194">masked text</text>
+  <path class="line" d="M735 262H812V90H888"/><text class="l" x="823" y="170">masked text only</text>
+  <path class="line" d="M465 300H312"/><text class="l" x="345" y="290">facts in, sums out</text>
+  <path class="line" d="M735 320H888"/><text class="l" x="766" y="310">reads records</text>
+  <path class="line" d="M600 360V458"/><text class="l" x="611" y="414">checked draft, then stops</text>
+  <path class="line" d="M465 530H312"/><text class="l" x="352" y="520">every step</text>
+  <path class="line" d="M735 530H888"/><text class="l" x="770" y="520">if approved</text>
+</svg>
