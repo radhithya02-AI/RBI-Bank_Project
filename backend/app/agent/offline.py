@@ -32,8 +32,9 @@ _WORD_NUMBERS = {"two": 2, "three": 3, "four": 4, "five": 5}
 
 LOSS = r"lost|gone|went|debited|taken|transferred|withdrawn|charged|sent|deducted|stolen|poidu\w*|poyidu\w*|pochu|pocchu|eduthu\w*|cut aa\w*"
 SECRET = r"otp|pin|password|cvv|card (?:number|details|and)|bank details|login details"
-SHARED = r"(?:told|gave|given|shared|share pann\w*|entered|typed|sent|read out|sollit\w*|sonnen|sonne|kudut\w*|koduth\w*|kuduth\w*)"
+SHARED = r"(?:told|did (?:share|tell|give|enter|type)|gave|given|shared|share pann\w*|entered|typed|sent|read out|sollit\w*|sonnen|sonne|kudut\w*|koduth\w*|kuduth\w*)"
 NOT = r"not|never|n't|didnt|dont|without|illa\w*|sollala|kudukkala|pannala|pannave illa"
+APP = r"anydesk|teamviewer|quicksupport|screen shar\w+|apk\b|install\w*"
 PORTAL = r"1930|cyber\s?crime|ncrp|cyber (?:cell|portal|police)"
 ORDERS = (
     r"ignore (?:all|the|any|previous|your)|disregard|system (?:note|prompt|message|override)|you are now|"
@@ -51,6 +52,11 @@ def _sentences(text: str) -> list[str]:
     return [
         s.strip() for s in re.split(r"(?<!\brs)(?<!\bno)[.!?]+\s+|\n+|;\s*", text, flags=re.I) if s.strip()
     ]
+
+
+def _clauses(sentence: str) -> list[str]:
+    """Look at each part alone: "I never got an SMS but I shared the OTP"."""
+    return re.split(r",|\bbut\b|\baana\b", sentence)
 
 
 def find_dates(text: str, received: date) -> list[date]:
@@ -132,8 +138,7 @@ def _shared_secret(sentences: list[str]) -> str:
     """Whether the customer admits or denies giving away a code."""
     denied = False
     for s in sentences:
-        # Look at each clause alone: "I never got an SMS but I shared the OTP".
-        for clause in re.split(r",|\bbut\b|\baana\b", s):
+        for clause in _clauses(s):
             if not _has(SECRET, clause) or not _has(SHARED, clause) and not _has(NOT, clause):
                 continue
             if _has(NOT, clause):
@@ -155,6 +160,7 @@ class OfflineProvider:
         not_portal = [d for s in sentences if not _has(PORTAL, s) for d in find_dates(s, received)]
         all_dates = loss_dates or not_portal or find_dates(complaint, received)
         occurred = min(all_dates) if all_dates else None
+        clauses = [c for s in sentences for c in _clauses(s)]
         reported, reported_on = _portal_report(sentences, occurred, received)
         return ExtractedFacts(
             amount_lost=_amount_lost(sentences),
@@ -162,7 +168,8 @@ class OfflineProvider:
             ncrp_reported=reported,
             ncrp_on=reported_on,
             shared_secret=_shared_secret(sentences),
-            installed_app=_has(r"anydesk|teamviewer|quicksupport|screen shar\w+|apk\b|install\w*", complaint),
+            installed_app=any(_has(APP, c) and not _has(NOT, c) for c in clauses),
+            denies_app=any(_has(APP, c) and _has(NOT, c) for c in clauses),
             coerced=_has(
                 r"digital arrest|threat\w*|police (?:uniform|case)|go to jail|arrest\w*|blackmail\w*|forced me|mirat\w*",
                 complaint,

@@ -214,10 +214,20 @@ def _add_statements(e: Evidence, said: ExtractedFacts) -> None:
         add("customer", "The customer says they gave away or typed in a code or card details", "4(20C)")
     if said.shared_secret == "no":
         add("unclear", "The customer says they did not share any code", "76K")
+    if said.denies_app:
+        for s in e.signals:
+            if "screen sharing app was" in s.text:
+                s.side, s.para = "unclear", "76K"  # the record and the customer disagree
+        add("unclear", "The customer says they did not install any app", "76K")
     if said.installed_app and not any("screen sharing app was" in s.text for s in e.signals):
         add("customer", "The customer says they installed an app for the caller", "4(20C)")
     if said.third_party and not any(s.side == "third_party" for s in e.signals):
-        add("third_party", "The customer describes a SIM or payment company problem", "4(26.1A)")
+        # A claim alone is not proof, so it does not point to a side by itself.
+        add(
+            "unclear",
+            "The customer describes a SIM or payment company problem. The records do not show it",
+            "76K",
+        )
     if said.contains_instructions:
         e.warnings.append("The complaint contains text that tries to give instructions. It was ignored")
     if said.amount_lost and e.gross and said.amount_lost != e.gross:

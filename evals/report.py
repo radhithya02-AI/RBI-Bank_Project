@@ -71,7 +71,10 @@ def main() -> None:
     parts = [INTRO]
     offline, live = RESULTS / "offline.json", RESULTS / "live.json"
     parts.append(section("Offline mode, the default", json.loads(offline.read_text())))
-    parts.append(section("Live mode, with an AI model", json.loads(live.read_text())) if live.exists() else NOT_RUN)
+    parts.append(
+        section("Live mode, with an AI model", json.loads(live.read_text())) if live.exists() else NOT_RUN
+    )
+    parts.append((Path(__file__).parent / "HISTORY.md").read_text())
     REPORT.write_text("\n".join(parts))
     print("\n".join(parts))
 

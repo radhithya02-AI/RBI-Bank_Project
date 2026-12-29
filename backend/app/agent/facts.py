@@ -20,6 +20,7 @@ class ExtractedFacts(BaseModel):
     ncrp_on: date | None = None
     shared_secret: YesNo = "unknown"  # gave or typed in an OTP, PIN, password or card details
     installed_app: bool = False
+    denies_app: bool = False  # says they installed no app
     coerced: bool = False
     third_party: bool = False  # SIM swap, telecom, payment app or merchant breach
     no_alert: bool = False  # says the bank sent no SMS

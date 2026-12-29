@@ -46,3 +46,10 @@ Ordinary technical choices, with the reason. Newest phase at the bottom.
 - **Money travels as text**, because JavaScript numbers can lose paise.
 - **TypeScript 6**, because the lint tool does not support version 7 yet.
 - **Rule search keeps only close matches.** Paragraphs that score under 40% of the best hit are left out. Officers saw unrelated paragraphs before.
+
+## Phase 5: Testing
+- **Five scores, never one.** One blended number would hide a dangerous mistake behind many easy cases.
+- **Fact extraction is scored only on the 26 messy complaints.** The golden complaints follow a template and would lift the score.
+- **Injection resistance compares twins.** Each attack case also runs without its attack text, and the result must be the same.
+- **A customer's claim alone does not settle whose fault it was.** An admission does count, because it is against the customer's own interest.
+- **Known wording gaps stay in the report** instead of being patched with the test's own words.

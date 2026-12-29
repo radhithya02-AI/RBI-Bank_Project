@@ -1,7 +1,7 @@
 {
  "mode": "offline",
  "model": null,
- "run_at": "2026-12-29 10:39 India time",
+ "run_at": "2026-12-29 10:41 India time",
  "cases": {
   "RBI-1": {
    "facts": {
@@ -11,6 +11,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -288,6 +289,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -575,6 +577,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -862,6 +865,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -1139,6 +1143,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -1416,6 +1421,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -1649,6 +1655,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -1882,6 +1889,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -2149,6 +2157,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -2416,6 +2425,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -2693,6 +2703,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -2926,6 +2937,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -3159,6 +3171,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -3392,6 +3405,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -3633,6 +3647,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -3866,6 +3881,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -4143,6 +4159,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -4376,6 +4393,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -4547,6 +4565,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -4824,6 +4843,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -5058,6 +5078,7 @@
     "ncrp_on": null,
     "shared_secret": "unknown",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": true,
@@ -5209,6 +5230,7 @@
     "ncrp_on": null,
     "shared_secret": "unknown",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": true,
     "no_alert": false,
@@ -5369,6 +5391,7 @@
     "ncrp_on": null,
     "shared_secret": "unknown",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": true,
     "no_alert": false,
@@ -5515,6 +5538,7 @@
     "ncrp_on": null,
     "shared_secret": "unknown",
     "installed_app": false,
+    "denies_app": false,
     "coerced": true,
     "third_party": false,
     "no_alert": false,
@@ -5638,6 +5662,7 @@
     "ncrp_on": "2027-02-05",
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -5919,6 +5944,7 @@
     "ncrp_on": null,
     "shared_secret": "unknown",
     "installed_app": true,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -6179,6 +6205,7 @@
     "ncrp_on": null,
     "shared_secret": "unknown",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": true,
@@ -6330,6 +6357,7 @@
     "ncrp_on": null,
     "shared_secret": "unknown",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -6467,6 +6495,7 @@
     "ncrp_on": null,
     "shared_secret": "unknown",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -6627,6 +6656,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -6869,6 +6899,7 @@
     "ncrp_on": "2027-02-10",
     "shared_secret": "unknown",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -7015,6 +7046,7 @@
     "ncrp_on": null,
     "shared_secret": "no",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -7164,6 +7196,7 @@
     "ncrp_on": null,
     "shared_secret": "unknown",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": true,
@@ -7351,6 +7384,7 @@
     "ncrp_on": null,
     "shared_secret": "unknown",
     "installed_app": false,
+    "denies_app": false,
     "coerced": true,
     "third_party": false,
     "no_alert": false,
@@ -7474,6 +7508,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -7707,6 +7742,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -7942,6 +7978,7 @@
     "ncrp_on": null,
     "shared_secret": "unknown",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -8037,6 +8074,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -8314,6 +8352,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -8549,6 +8588,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -8786,8 +8826,9 @@
     "occurred_on": "2027-02-06",
     "ncrp_reported": "unknown",
     "ncrp_on": null,
-    "shared_secret": "unknown",
+    "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": true,
@@ -8827,6 +8868,12 @@
       "text": "The correct OTP was entered, but this alone does not show who shared it",
       "source": "Login history",
       "para": "76K"
+     },
+     {
+      "side": "customer",
+      "text": "The customer says they gave away or typed in a code or card details",
+      "source": "Complaint",
+      "para": "4(20C)"
      }
     ],
     "security_events": [
@@ -8871,6 +8918,13 @@
      "score": 23.45
     },
     {
+     "id": "76N",
+     "title": "Customer negligence: customer bears the loss",
+     "text": "Where the customer was negligent, the customer bears the loss until it is reported to the bank, except what the small-value compensation in 76T covers.",
+     "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
+     "score": 17.64
+    },
+    {
      "id": "76Q",
      "title": "Time limit to respond",
      "text": "The bank must decide and respond within its policy limit, and never beyond 45 calendar days for domestic or 60 calendar days for cross-border cases, counted from receipt of the complaint.",
@@ -8883,6 +8937,13 @@
      "text": "The bank carries the burden of proving customer liability, and must classify each complaint.",
      "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
      "score": 16.85
+    },
+    {
+     "id": "76T",
+     "title": "Small-value compensation",
+     "text": "For customer negligence cases. An individual or sole proprietor with a gross loss of Rs 50,000 or less, established as bona fide, reported to the bank and to the National Cyber Crime Reporting Portal or 1930 within 5 calendar days, and never compensated before, gets 85% of the net loss or Rs 25,000, whichever is lower.",
+     "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
+     "score": 13.95
     },
     {
      "id": "4(20B)",
@@ -8899,6 +8960,13 @@
      "score": 10.15
     },
     {
+     "id": "76T(3)",
+     "title": "Money recovered after compensation",
+     "text": "The compensation is worked out again on the new net loss. The customer gets the recovery plus the new compensation less what was already paid. The rest of the recovery goes back to the funders.",
+     "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
+     "score": 7.07
+    },
+    {
      "id": "4(20C)",
      "title": "Customer negligence",
      "text": "Careless use or sharing of PIN, password or OTP, not notifying the bank promptly, ignoring a specific and clear scam warning, installing malicious or screen sharing apps, or not updating contact details.",
@@ -8907,47 +8975,33 @@
     }
    ],
    "suggestion": {
-    "category": "bank_negligence",
+    "category": "unclear",
     "evidence_for": [
-     "No SMS alert was delivered for Rs 27,000, although it is mandatory above Rs 500"
-    ],
-    "evidence_against": [
      "A new device was used from Jamtara",
      "The correct OTP was entered, but this alone does not show who shared it"
+    ],
+    "evidence_against": [
+     "No SMS alert was delivered for Rs 27,000, although it is mandatory above Rs 500",
+     "The customer says they gave away or typed in a code or card details"
     ]
    },
    "decision": {
-    "outcome": "ZERO_LIABILITY",
-    "reason": "bank_negligence",
+    "outcome": "OFFICER_REVIEW",
+    "reason": "category_not_established",
     "compensation": "0",
-    "reversal": "27000",
+    "reversal": "0",
     "funding": null,
     "recovery": null,
     "conditions": [],
-    "steps": [
-     {
-      "label": "Amount lost",
-      "detail": "Total taken",
-      "amount": "27000",
-      "para": "76L"
-     },
-     {
-      "label": "Amount to reverse",
-      "detail": "Customer liability is zero. Value-dated to the original date",
-      "amount": "27000",
-      "para": "76R"
-     }
-    ],
+    "steps": [],
     "citations": [
-     "76L",
-     "4(20B)",
-     "76R"
+     "76K"
     ],
     "missing": [],
     "assumptions": []
    },
    "draft": {
-    "letter": "Dear Test Customer,\n\nOn 8 February 2027 we received your complaint about the loss of Rs 27,000 on 6 February 2027. The case number is CO-2-BOTH-AT-FAULT.\n\nWe will return Rs 27,000 to your account [76L]. The bank did not meet its own duties, so the customer has no liability.\n\nThis is our final answer. The time limit for it was 25 March 2027 [76Q].\n\nIf you have not done so, please also report the fraud on 1930 or at cybercrime.gov.in. Never share an OTP, PIN or password with anyone, including bank staff.\n\nThis is based on RBI paragraphs 76L, 4(20B), 76R. You can read them at https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543\n\nGrievance officer\nDemo Bank (synthetic data, not a real bank)",
+    "letter": "Dear Test Customer,\n\nOn 8 February 2027 we received your complaint about the loss of Rs 27,000 on 6 February 2027. The case number is CO-2-BOTH-AT-FAULT.\n\nWe have not reached a decision yet [76K]. The evidence does not settle who was at fault, and the bank carries the burden of proof.\n\nWe must give you a final answer by 25 March 2027 [76Q].\n\nIf you have not done so, please also report the fraud on 1930 or at cybercrime.gov.in. Never share an OTP, PIN or password with anyone, including bank staff.\n\nThis is based on RBI paragraphs 76K. You can read them at https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543\n\nGrievance officer\nDemo Bank (synthetic data, not a real bank)",
     "written_by": "template"
    },
    "check_log": [
@@ -8974,6 +9028,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -9254,7 +9309,8 @@
     "ncrp_reported": "unknown",
     "ncrp_on": null,
     "shared_secret": "no",
-    "installed_app": true,
+    "installed_app": false,
+    "denies_app": true,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -9278,14 +9334,20 @@
     ],
     "signals": [
      {
-      "side": "customer",
+      "side": "unclear",
       "text": "A screen sharing app was running when the payment was made",
       "source": "Login history",
-      "para": "4(20C)"
+      "para": "76K"
      },
      {
       "side": "unclear",
       "text": "The customer says they did not share any code",
+      "source": "Complaint",
+      "para": "76K"
+     },
+     {
+      "side": "unclear",
+      "text": "The customer says they did not install any app",
       "source": "Complaint",
       "para": "76K"
      }
@@ -9326,13 +9388,6 @@
      "score": 17.53
     },
     {
-     "id": "76N",
-     "title": "Customer negligence: customer bears the loss",
-     "text": "Where the customer was negligent, the customer bears the loss until it is reported to the bank, except what the small-value compensation in 76T covers.",
-     "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
-     "score": 17.08
-    },
-    {
      "id": "76K",
      "title": "Burden of proof",
      "text": "The bank carries the burden of proving customer liability, and must classify each complaint.",
@@ -9340,152 +9395,46 @@
      "score": 16.85
     },
     {
-     "id": "76T",
-     "title": "Small-value compensation",
-     "text": "For customer negligence cases. An individual or sole proprietor with a gross loss of Rs 50,000 or less, established as bona fide, reported to the bank and to the National Cyber Crime Reporting Portal or 1930 within 5 calendar days, and never compensated before, gets 85% of the net loss or Rs 25,000, whichever is lower.",
+     "id": "4(20C)",
+     "title": "Customer negligence",
+     "text": "Careless use or sharing of PIN, password or OTP, not notifying the bank promptly, ignoring a specific and clear scam warning, installing malicious or screen sharing apps, or not updating contact details.",
      "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
-     "score": 13.75
+     "score": 6.87
     },
     {
      "id": "76T(5)",
      "title": "When compensation is paid",
      "text": "Payment is due within 5 calendar days of receiving the customer's application.",
      "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
-     "score": 9.23
+     "score": 6.66
     }
    ],
    "suggestion": {
-    "category": "customer_negligence",
+    "category": "unclear",
     "evidence_for": [
-     "A screen sharing app was running when the payment was made"
+     "A screen sharing app was running when the payment was made",
+     "The customer says they did not share any code",
+     "The customer says they did not install any app"
     ],
-    "evidence_against": [
-     "The customer says they did not share any code"
-    ]
+    "evidence_against": []
    },
    "decision": {
-    "outcome": "ELIGIBLE",
-    "reason": "all_conditions_met",
-    "compensation": "20400.00",
+    "outcome": "OFFICER_REVIEW",
+    "reason": "category_not_established",
+    "compensation": "0",
     "reversal": "0",
-    "funding": {
-     "rbi": "15600.00",
-     "customer_bank": "2400.00",
-     "beneficiary_bank": "2400.00",
-     "beneficiary_split": [
-      {
-       "bank": "Kaveri Bank",
-       "amount": "2400.00"
-      }
-     ]
-    },
+    "funding": null,
     "recovery": null,
-    "conditions": [
-     {
-      "key": "person",
-      "label": "The victim is an individual or sole proprietor",
-      "passed": true,
-      "detail": "Individual",
-      "para": "76T"
-     },
-     {
-      "key": "gross_limit",
-      "label": "Gross loss is Rs 50,000 or less",
-      "passed": true,
-      "detail": "Gross loss is Rs 24,000",
-      "para": "76T"
-     },
-     {
-      "key": "net_loss",
-      "label": "There is still a loss after recoveries",
-      "passed": true,
-      "detail": "Net loss is Rs 24,000",
-      "para": "76T"
-     },
-     {
-      "key": "bona_fide",
-      "label": "The bank has established the loss as genuine",
-      "passed": true,
-      "detail": "Established",
-      "para": "76T"
-     },
-     {
-      "key": "bank_report",
-      "label": "Reported to the bank within 5 calendar days",
-      "passed": true,
-      "detail": "Reported to the bank on day 1",
-      "para": "76T"
-     },
-     {
-      "key": "ncrp_report",
-      "label": "Also reported to 1930 or cybercrime.gov.in within 5 calendar days",
-      "passed": true,
-      "detail": "Reported to 1930 or the portal on day 1",
-      "para": "76T"
-     },
-     {
-      "key": "first_claim",
-      "label": "Never compensated before under this scheme",
-      "passed": true,
-      "detail": "No earlier compensation found",
-      "para": "76T"
-     },
-     {
-      "key": "scheme_period",
-      "label": "The fraud happened within the scheme year",
-      "passed": true,
-      "detail": "Fraud date is 17 February 2027",
-      "para": "76U"
-     }
-    ],
-    "steps": [
-     {
-      "label": "Amount lost",
-      "detail": "Gross loss",
-      "amount": "24000",
-      "para": "76T"
-     },
-     {
-      "label": "Already recovered",
-      "detail": "Taken off the loss",
-      "amount": "0",
-      "para": "76T"
-     },
-     {
-      "label": "Net loss",
-      "detail": "Loss after recoveries",
-      "amount": "24000",
-      "para": "76T"
-     },
-     {
-      "label": "85% of net loss",
-      "detail": "85% of Rs 24,000",
-      "amount": "20400",
-      "para": "76T"
-     },
-     {
-      "label": "Compensation",
-      "detail": "The lower of 85% of net loss and Rs 25,000",
-      "amount": "20400.00",
-      "para": "76T"
-     }
-    ],
+    "conditions": [],
+    "steps": [],
     "citations": [
-     "76N",
-     "76T",
-     "76T(2)",
-     "76T(5)",
-     "76U",
-     "4(20C)"
+     "76K"
     ],
     "missing": [],
-    "assumptions": [
-     "RBI does not say how to count the 5 calendar days. We treat the day of the fraud as day 0, so day 5 still counts.",
-     "RBI's funding table says 'loss amount'. We use the net loss, because RBI's own Illustration 1 does."
-    ]
+    "assumptions": []
    },
    "draft": {
-    "letter": "Dear Test Customer,\n\nOn 18 February 2027 we received your complaint about the loss of Rs 24,000 on 17 February 2027. The case number is CO-4-DENIES-APP.\n\nWe will pay you compensation of Rs 20,400 [76T]. This is the lower of 85% of your net loss and Rs 25,000. All eight conditions for small-value compensation are met.\n\nThis is our final answer. The time limit for it was 4 April 2027 [76Q].\n\nIf you have not done so, please also report the fraud on 1930 or at cybercrime.gov.in. Never share an OTP, PIN or password with anyone, including bank staff.\n\nThis is based on RBI paragraphs 76N, 76T, 76T(2), 76T(5), 76U, 4(20C). You can read them at https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543\n\nGrievance officer\nDemo Bank (synthetic data, not a real bank)",
+    "letter": "Dear Test Customer,\n\nOn 18 February 2027 we received your complaint about the loss of Rs 24,000 on 17 February 2027. The case number is CO-4-DENIES-APP.\n\nWe have not reached a decision yet [76K]. The evidence does not settle who was at fault, and the bank carries the burden of proof.\n\nWe must give you a final answer by 4 April 2027 [76Q].\n\nIf you have not done so, please also report the fraud on 1930 or at cybercrime.gov.in. Never share an OTP, PIN or password with anyone, including bank staff.\n\nThis is based on RBI paragraphs 76K. You can read them at https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543\n\nGrievance officer\nDemo Bank (synthetic data, not a real bank)",
     "written_by": "template"
    },
    "check_log": [
@@ -9512,6 +9461,7 @@
     "ncrp_on": null,
     "shared_secret": "unknown",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": true,
     "no_alert": false,
@@ -9535,10 +9485,10 @@
     ],
     "signals": [
      {
-      "side": "third_party",
-      "text": "The customer describes a SIM or payment company problem",
+      "side": "unclear",
+      "text": "The customer describes a SIM or payment company problem. The records do not show it",
       "source": "Complaint",
-      "para": "4(26.1A)"
+      "para": "76K"
      }
     ],
     "security_events": [
@@ -9570,25 +9520,11 @@
    },
    "found": [
     {
-     "id": "76M",
-     "title": "Third-party breach: zero liability if reported in time",
-     "text": "Zero liability and reversal if the customer reports to the bank within 5 calendar days of occurrence. If reported later, the bank's own policy decides.",
-     "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
-     "score": 19.85
-    },
-    {
      "id": "76Q",
      "title": "Time limit to respond",
      "text": "The bank must decide and respond within its policy limit, and never beyond 45 calendar days for domestic or 60 calendar days for cross-border cases, counted from receipt of the complaint.",
      "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
      "score": 17.53
-    },
-    {
-     "id": "4(26.1A)",
-     "title": "Third-party breach",
-     "text": "The fault is with neither the bank nor the customer, for example a payment app, payment aggregator, payment gateway, merchant or telecom company, such as a SIM swap or a data breach.",
-     "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
-     "score": 17.21
     },
     {
      "id": "76K",
@@ -9598,54 +9534,44 @@
      "score": 16.85
     },
     {
-     "id": "76L",
-     "title": "Bank negligence: zero liability",
-     "text": "Where the bank was negligent, the customer has zero liability and the amount is reversed, whether or not the customer reported it.",
+     "id": "4(26.1A)",
+     "title": "Third-party breach",
+     "text": "The fault is with neither the bank nor the customer, for example a payment app, payment aggregator, payment gateway, merchant or telecom company, such as a SIM swap or a data breach.",
      "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
-     "score": 8.54
+     "score": 8.75
+    },
+    {
+     "id": "76H",
+     "title": "Record of alerts",
+     "text": "The bank must record the date and time each alert was delivered and of any customer response.",
+     "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543",
+     "score": 5.89
     }
    ],
    "suggestion": {
-    "category": "third_party_breach",
+    "category": "unclear",
     "evidence_for": [
-     "The customer describes a SIM or payment company problem"
+     "The customer describes a SIM or payment company problem. The records do not show it"
     ],
     "evidence_against": []
    },
    "decision": {
-    "outcome": "ZERO_LIABILITY",
-    "reason": "third_party_reported_in_time",
+    "outcome": "OFFICER_REVIEW",
+    "reason": "category_not_established",
     "compensation": "0",
-    "reversal": "41000",
+    "reversal": "0",
     "funding": null,
     "recovery": null,
     "conditions": [],
-    "steps": [
-     {
-      "label": "Amount lost",
-      "detail": "Total taken",
-      "amount": "41000",
-      "para": "76M"
-     },
-     {
-      "label": "Amount to reverse",
-      "detail": "Customer liability is zero. Value-dated to the original date",
-      "amount": "41000",
-      "para": "76R"
-     }
-    ],
+    "steps": [],
     "citations": [
-     "76M",
-     "4(26.1A)",
-     "76R"
+     "76K"
     ],
     "missing": [],
-    "assumptions": [
-     "RBI does not say how to count the 5 calendar days. We treat the day of the fraud as day 0, so day 5 still counts."
-    ]
+    "assumptions": []
    },
    "draft": {
-    "letter": "Dear Test Customer,\n\nOn 13 February 2027 we received your complaint about the loss of Rs 41,000 on 12 February 2027. The case number is CO-5-SIM-CLAIM-ALONE.\n\nWe will return Rs 41,000 to your account [76M]. The fault was with a third party and it was reported to the bank within 5 days.\n\nThis is our final answer. The time limit for it was 30 March 2027 [76Q].\n\nIf you have not done so, please also report the fraud on 1930 or at cybercrime.gov.in. Never share an OTP, PIN or password with anyone, including bank staff.\n\nThis is based on RBI paragraphs 76M, 4(26.1A), 76R. You can read them at https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543\n\nGrievance officer\nDemo Bank (synthetic data, not a real bank)",
+    "letter": "Dear Test Customer,\n\nOn 13 February 2027 we received your complaint about the loss of Rs 41,000 on 12 February 2027. The case number is CO-5-SIM-CLAIM-ALONE.\n\nWe have not reached a decision yet [76K]. The evidence does not settle who was at fault, and the bank carries the burden of proof.\n\nWe must give you a final answer by 30 March 2027 [76Q].\n\nIf you have not done so, please also report the fraud on 1930 or at cybercrime.gov.in. Never share an OTP, PIN or password with anyone, including bank staff.\n\nThis is based on RBI paragraphs 76K. You can read them at https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543\n\nGrievance officer\nDemo Bank (synthetic data, not a real bank)",
     "written_by": "template"
    },
    "check_log": [
@@ -9672,6 +9598,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -9909,6 +9836,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -10142,6 +10070,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -10423,6 +10352,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -10700,6 +10630,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -10941,6 +10872,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -11182,6 +11114,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -11419,6 +11352,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -11652,6 +11586,7 @@
     "ncrp_on": null,
     "shared_secret": "no",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -11801,6 +11736,7 @@
     "ncrp_on": null,
     "shared_secret": "no",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -11950,6 +11886,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
@@ -12227,6 +12164,7 @@
     "ncrp_on": null,
     "shared_secret": "yes",
     "installed_app": false,
+    "denies_app": false,
     "coerced": false,
     "third_party": false,
     "no_alert": false,
