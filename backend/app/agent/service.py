@@ -13,6 +13,7 @@ from app.agent.review import CannotApprove, OfficerInput, check_can_approve, res
 from app.agent.selfcheck import check_letter
 from app.bank.models import Case
 from app.db import session
+from app.privacy import mask
 from app.rules.models import Decision
 
 
@@ -79,7 +80,8 @@ def preview(case_id: str, officer: OfficerInput) -> tuple[Decision, str]:
 
 
 def act(case_id: str, officer: OfficerInput, provider: Provider | None = None) -> None:
-    """Record the officer's action and let the graph continue."""
+    """Record the officer's action and let the graph continue. The note is masked before it is saved anywhere."""
+    officer = officer.model_copy(update={"note": mask(officer.note)})
     if officer.action == "approve":
         decision, context, letter = resolve(_state(case_id), officer)
         check_can_approve(decision, officer)
@@ -94,16 +96,21 @@ def act(case_id: str, officer: OfficerInput, provider: Provider | None = None) -
     _run(case_id, "waiting_officer", provider, Command(resume=officer.model_dump(mode="json")))
 
 
+def _masked(reply: dict) -> dict:
+    """Hide secrets before the checkpointer saves the customer's words."""
+    return {**reply, "text": mask(reply.get("text", ""))}
+
+
 def answer(case_id: str, reply: dict, provider: Provider | None = None) -> None:
     """Pass the customer's answer on. The agent then reads the whole case again."""
     _claim(case_id, "waiting_customer")
-    _run(case_id, "waiting_customer", provider, Command(resume=reply))
+    _run(case_id, "waiting_customer", provider, Command(resume=_masked(reply)))
 
 
 def answer_later(case_id: str, reply: dict) -> Callable[[], None]:
     """Like `answer`, with the agent's work returned to run in the background."""
     _claim(case_id, "waiting_customer")
-    return lambda: _run(case_id, "waiting_customer", None, Command(resume=reply))
+    return lambda: _run(case_id, "waiting_customer", None, Command(resume=_masked(reply)))
 
 
 def recover_interrupted() -> None:

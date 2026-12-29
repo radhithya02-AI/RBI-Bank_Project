@@ -46,3 +46,4 @@
 - The production build also passed the smoke test here, with SQLite and with Postgres 16.
 - README with screenshots, `docs/LAUNCH.md`, and the interview guide corrected to the real files and scores.
 - Not done, because only the owner can: deploying, the live AI run, the video and the posts. See `docs/NEEDS_OWNER.md`.
+- A last check against the project rules found that an officer's note and a customer's answer reached the agent's saved state before masking. Fixed, with a test that searches the saved files.
