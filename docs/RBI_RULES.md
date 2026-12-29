@@ -5,6 +5,8 @@ https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543
 
 These are plain-language summaries, not the official text. The app must link to the source beside every citation. If this file and RBI's text differ, RBI's text wins.
 
+We compared this file with the full text on RBI's page, paragraph by paragraph, on 29 December 2026. That is not a legal review.
+
 ## Scope
 - Applies to electronic banking transactions (EBTs) on or after 1 January 2027 [para 3(2)].
 - Covers commercial banks. This document excludes small finance, payments, regional rural and local area banks. For those, the app returns OUT_OF_SCOPE and tells the user that separate directions may apply.
@@ -69,6 +71,11 @@ Several beneficiary banks share their part in proportion to the amount first cre
 
 The rest of the recovery goes back to the funders: each gets (old share - new share).
 If extra_to_customer is negative, do not decide: send to an officer.
+
+## Our own reading, not RBI's words
+- An unknown screen sharing app counts as a malicious app under 4(20C).
+- A duplicate SIM counts as a telecom company's fault under 4(26.1A).
+- Both are only suggestions. The officer confirms who was at fault.
 
 ## Unclear points: never guess, always send to an officer
 | Topic | Our working assumption |

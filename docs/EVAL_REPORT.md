@@ -9,7 +9,7 @@ so the scores say how the demo does on these cases, not how it would do on real 
 
 ## Offline mode, the default
 
-Run at 2026-12-29 11:15 India time. No AI model was used: word patterns read the complaints and a standard letter was filled in.
+Run at 2026-12-29 11:17 India time. No AI model was used: word patterns read the complaints and a standard letter was filled in.
 
 | Score | Passed | | What it counts |
 |---|---|---|---|

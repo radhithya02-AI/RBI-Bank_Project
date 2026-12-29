@@ -45,7 +45,8 @@ _TEXTS: list[tuple[str, str, str]] = [
         "4(20C)",
         "Customer negligence",
         "Careless use or sharing of PIN, password or OTP, not notifying the bank promptly, ignoring a specific and "
-        "clear scam warning, installing malicious or screen sharing apps, or not updating contact details.",
+        "clear scam warning, downloading malicious apps, or not updating contact details. This demo treats an unknown "
+        "screen sharing app as malicious.",
     ),
     (
         "4(25A)",
@@ -56,7 +57,7 @@ _TEXTS: list[tuple[str, str, str]] = [
         "4(26.1A)",
         "Third-party breach",
         "The fault is with neither the bank nor the customer, for example a payment app, payment aggregator, "
-        "payment gateway, merchant or telecom company, such as a SIM swap or a data breach.",
+        "payment gateway or telecom company. This demo treats a duplicate SIM as a telecom company's fault.",
     ),
     (
         "76D",
