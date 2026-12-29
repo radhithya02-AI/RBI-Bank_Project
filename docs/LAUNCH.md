@@ -1,6 +1,6 @@
 # Launch
 
-The demo is online at https://fraud-claims-agent.onrender.com since 29 December 2026. Part 1 explains how it was set up and how to switch on the AI model. The rest is for Adhi. Replace each [PLACEHOLDER] with something real, or leave that sentence out.
+The demo is not online. It ran on Render for a few minutes on 29 December 2026 and was then switched off, because the owner wants the project to live on GitHub only. The steps below still work if that changes. Replace each [PLACEHOLDER] with something real, or leave that sentence out.
 
 ## 1. Put it online (Render, free plan)
 Checked against Render's documentation in December 2026.

@@ -8,7 +8,7 @@
 | 4. Website | Done | #4 |
 | 5. Testing | Done, live run waits for a key | #5 |
 | 6. Launch pack | Done | #6 |
-| 7. Live site and polish | Done, live AI run waits for a key | #8 |
+| 7. Polish and repository design | Done | #8 |
 
 ## Phase 1: Rules
 - `backend/app/rules/`: engine, eight compensation conditions, funding split, recovery after compensation, deadlines and paragraph summaries.
@@ -49,10 +49,10 @@
 - Not done, because only the owner can: deploying, the live AI run, the video and the posts. See `docs/NEEDS_OWNER.md`.
 - A last check against the project rules found that an officer's note and a customer's answer reached the agent's saved state before masking. Fixed, with a test that searches the saved files.
 
-## Phase 7: Live site and polish
-- Online on Render's free plan in offline mode: https://fraud-claims-agent.onrender.com. Every merge to `main` updates it.
+## Phase 7: Polish
+- Hosted briefly on Render to prove that it works, then switched off at the owner's request. The project lives on GitHub only.
 - The offline reader understands more wording. `evals/fresh.py` holds two sets of new complaints: 21 of 30 facts on the set it was not adjusted to, 16 before.
 - Real bug fixed: "I haven't shared the OTP" was read as "I shared the OTP".
 - `docs/RBI_RULES.md` was compared with RBI's full text. All rules and amounts matched. Three examples in our summaries were not RBI's words: one was removed and two are now marked as our own reading.
-- README, banner, diagram and demo redesigned to match the owner's other repositories. Images are in `docs/media/`.
-- Not done: the live AI run. It needs the owner's key.
+- The README and its artwork were redesigned: banner, section plates, mounted screens, diagram and colophon. Images are in `docs/media/`.
+- Stopped at the owner's request: hosting, the AI model on the site and the live AI run.

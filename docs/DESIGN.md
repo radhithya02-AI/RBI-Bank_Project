@@ -38,3 +38,11 @@ All of them are in `frontend/src/styles.css`. Tailwind's own colours, sizes, rad
 - The banner, the paragraph links and visible focus rings stay on every page, even where they add visual noise. `CLAUDE.md` wins over the design skill.
 - No hero picture. The example calculation on the first screen is a real answer from the rules engine.
 - Light theme only.
+
+## Repository artwork
+The README uses the same passbook world as the app, in a more formal voice. Everything is in `docs/media/`.
+- **Banner.** A passbook page that works out one real answer from the rules engine, with an officer's stamp over it.
+- **Plates.** A woven ornament with a Roman numeral opens each part. No two weaves are the same.
+- **Prints.** Real screenshots on a paper mat with a thin double rule and a caption.
+- **Extra colours.** Passbook paper `F6F1E4`, brass `C8A45C` and margin red `96352A`, used only in the artwork.
+- The banner moves once, then rests. It does not move when the device asks for reduced motion.

@@ -61,8 +61,9 @@ Ordinary technical choices, with the reason. Newest phase at the bottom.
 - **No public API documentation page.** It loads scripts from another site, which our browser safety headers forbid. The description is at `/api/openapi.json`.
 - **The container is built and tested on GitHub**, because the build machine had no Docker.
 
-## Phase 7: Live site and polish
+## Phase 7: Polish
 - **New wording is measured on a set nobody tuned to.** Improving a reader on cases you have seen makes the score meaningless, so the README shows both numbers.
 - **A bare number counts as money only in a sentence about losing money**, and never when it looks like a year or follows a word such as "reference".
 - **"They asked for the OTP, I gave it"** is read as one statement. Only the part right after a request is joined.
-- **The site runs in Singapore**, Render's closest region to India.
+- **GitHub only.** The owner chose not to keep the demo online.
+- **Lettering in the artwork is drawn as shapes**, because GitHub does not load fonts inside images.
