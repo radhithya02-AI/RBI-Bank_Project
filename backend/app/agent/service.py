@@ -38,11 +38,22 @@ def _run(case_id: str, was: str, provider: Provider | None, step: object) -> Non
     """Run the graph until its next pause. If it breaks, put the old status back so it can be retried."""
     try:
         build_graph(checkpointer(), provider).invoke(step, _config(case_id))
+        _set_waiting(case_id)
     except Exception as error:
         records.log(case_id, "agent", "Agent stopped", f"{type(error).__name__}. The case can be tried again")
         with session() as db:
             db.execute(update(Case).where(Case.id == case_id, Case.status == "working").values(status=was))
         raise
+
+
+def _set_waiting(case_id: str) -> None:
+    """Show who the case waits for. Done after the graph has paused, so nobody can act too early."""
+    paused_at = build_graph(checkpointer()).get_state(_config(case_id)).next
+    status = {("officer_step",): "waiting_officer", ("ask_customer_step",): "waiting_customer"}.get(paused_at)
+    with session() as db:
+        db.execute(
+            update(Case).where(Case.id == case_id, Case.status == "working").values(status=status or "new")
+        )
 
 
 def start(case_id: str, provider: Provider | None = None) -> None:
@@ -81,9 +92,6 @@ def act(case_id: str, officer: OfficerInput, provider: Provider | None = None) -
     if officer.action == "ask":
         records.log(case_id, "officer", "Officer asked the customer", officer.note)
     _run(case_id, "waiting_officer", provider, Command(resume=officer.model_dump(mode="json")))
-    if officer.action == "ask":
-        with session() as db:
-            db.get_one(Case, case_id).status = "waiting_customer"
 
 
 def answer(case_id: str, reply: dict, provider: Provider | None = None) -> None:
@@ -99,7 +107,8 @@ def answer_later(case_id: str, reply: dict) -> Callable[[], None]:
 
 
 def recover_interrupted() -> None:
-    """After a crash, put cases that were being worked on back to their last safe status."""
+    """After a crash, put cases that were being worked on back to the graph's last pause, or to the start."""
     with session() as db:
-        for case in db.scalars(select(Case).where(Case.status == "working")):
-            case.status = "waiting_officer" if case.result else "new"
+        stuck = list(db.scalars(select(Case.id).where(Case.status == "working")))
+    for case_id in stuck:
+        _set_waiting(case_id)

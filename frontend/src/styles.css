@@ -74,6 +74,9 @@
   h3 {
     @apply font-medium text-balance;
   }
+  p {
+    @apply text-pretty;
+  }
   button,
   summary,
   label:has(input) {

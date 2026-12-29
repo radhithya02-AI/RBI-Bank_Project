@@ -1,5 +1,6 @@
 """Small-value compensation [76T, 76U]: the eight conditions and the amount."""
 
+import re
 from decimal import ROUND_DOWN, Decimal
 
 from app.rules.deadlines import (
@@ -30,8 +31,13 @@ FAILURE_REASONS = {
 
 
 def rs(amount: Decimal) -> str:
-    """Write an amount the way it is shown on screen, such as Rs 25,000 or Rs 8,500.50."""
-    return f"Rs {amount:,.0f}" if amount == amount.to_integral_value() else f"Rs {amount:,.2f}"
+    """Write an amount the way it is shown on screen, such as Rs 1,25,000 or Rs 8,500.50."""
+    whole, paise = f"{amount:.2f}".split(".")
+    head, last_three = whole[:-3], whole[-3:]
+    # Indian grouping: the last three digits, then pairs, as in 1,25,000
+    head = re.sub(r"(?<=\d)(?=(\d\d)+$)", ",", head)
+    grouped = f"{head},{last_three}" if head else last_three
+    return f"Rs {grouped}" if paise == "00" else f"Rs {grouped}.{paise}"
 
 
 def compensation_for(net_loss: Decimal) -> Decimal:

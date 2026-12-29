@@ -5,8 +5,8 @@
 | 1. Rules | Done | #1 |
 | 2. Bank data and tools | Done | #2 |
 | 3. Agent | Done | #3 |
-| 4. Website | Next | |
-| 5. Testing | Not started | |
+| 4. Website | Done | #4 |
+| 5. Testing | Next | |
 | 6. Launch pack | Not started | |
 
 ## Phase 1: Rules
@@ -26,3 +26,10 @@
 - Rule search with BM25, evidence collection through MCP, a letter self-check, officer routes and a daily spending limit.
 - Tested: all 12 stories reach the officer with the expected result, a case paused in one process is approved in another, a wrong draft is caught, retried and then replaced, and every tool failure goes to the officer.
 - Not run: the live model. It needs a key and is planned for GitHub Actions.
+
+## Phase 4: Website
+- `backend/app/api/`: the public check, the bank demo, visitor cookies and the server that also serves the built website.
+- `frontend/src/`: public checker, complaint form, customer view, officer queue, case page, audit log and About page.
+- Browser tests in `frontend/e2e/` cover both sides, the keyboard, a phone screen, sideways scrolling, console errors and automatic accessibility checks (axe) on every page.
+- Design audit, direction and tokens are in `docs/DESIGN.md`. Screenshots were checked at 1440 and 390 pixels.
+- Found by the browser tests and fixed: an unhelpful message when the officer had not confirmed the loss is genuine, and the banner sitting outside the page's landmarks.

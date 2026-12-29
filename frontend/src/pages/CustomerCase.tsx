@@ -2,7 +2,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router";
 import { api, message, useApi } from "../api";
-import { Cite } from "../components/Citation";
+import { Cite, Linked } from "../components/Citation";
 import { Button, Card, Field, inputStyle, Loading, Notice, PageTitle } from "../components/ui";
 import { day, time } from "../format";
 import type { CaseDetail } from "../types";
@@ -47,7 +47,9 @@ export function CustomerCase() {
 
           {c.final?.letter ? (
             <Card title="The bank's answer">
-              <p className="whitespace-pre-line">{c.final.letter}</p>
+              <p className="whitespace-pre-line">
+                <Linked>{c.final.letter}</Linked>
+              </p>
             </Card>
           ) : (
             c.status !== "waiting_customer" && (

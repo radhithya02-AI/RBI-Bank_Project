@@ -46,9 +46,9 @@ export const CATEGORY: Record<Category, string> = {
 
 export const CHOICE: Record<Choice, string> = {
   rules: "Follow the rules",
-  waive: "Waive the customer's liability [76P]",
-  customer_liable: "Find the customer liable [76S]",
-  split_after_report: "Bank bears the loss after the report [76O]",
+  waive: "Waive the customer's liability",
+  customer_liable: "Find the customer liable",
+  split_after_report: "Bank bears the loss after the report",
 };
 
 export const STATUS: Record<Status, string> = {

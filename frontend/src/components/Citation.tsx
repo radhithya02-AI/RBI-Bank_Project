@@ -19,6 +19,11 @@ export function Cite({ id, title }: { id: string; title?: string }) {
   );
 }
 
+/** Text with paragraph numbers in square brackets, such as "Explain why [76S]", with each number as a link. */
+export function Linked({ children }: { children: string }) {
+  return children.split(/\[([0-9]+[A-Z]*(?:\([0-9A-Z]+\))*)\]/).map((part, i) => (i % 2 ? <Cite key={i} id={part} /> : part));
+}
+
 export function ParagraphList({ ids, paragraphs }: { ids: string[]; paragraphs: Paragraphs | Paragraph[] }) {
   const byId = Array.isArray(paragraphs) ? Object.fromEntries(paragraphs.map((p) => [p.id, p])) : paragraphs;
   return (

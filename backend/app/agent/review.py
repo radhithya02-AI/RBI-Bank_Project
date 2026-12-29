@@ -13,6 +13,7 @@ from app.agent.facts import Evidence, YesNo
 from app.agent.letter import LetterContext, template_letter
 from app.rules.models import ZERO, Category, Decision
 from app.rules.officer import Choice, ChoiceNotAllowed, decide_with_choice
+from app.rules.reasons import FACT_TEXT
 
 
 class OfficerInput(BaseModel):
@@ -75,8 +76,12 @@ def check_can_approve(decision: Decision, officer: OfficerInput) -> None:
     """Stop an approval that would skip something only an officer can confirm."""
     if officer.category is None:
         raise CannotApprove("Confirm the category first. The bank carries the burden of proof [76K]")
+    if "bona_fide" in decision.missing:
+        raise CannotApprove("Confirm that the loss is genuine before paying compensation [76T]")
+    if decision.missing:
+        raise CannotApprove("First confirm " + " and ".join(FACT_TEXT[m] for m in decision.missing))
     if decision.outcome == "OFFICER_REVIEW":
-        raise CannotApprove("This case still needs a decision. Fill in what is missing or choose a route")
+        raise CannotApprove("The rules do not settle this case. Choose a route and write the reason")
     if decision.compensation > ZERO and officer.bona_fide is not True:
         raise CannotApprove("Confirm that the loss is genuine before paying compensation [76T]")
     if officer.choice != "rules" and not officer.note.strip():

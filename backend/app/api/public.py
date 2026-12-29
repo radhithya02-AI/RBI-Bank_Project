@@ -13,7 +13,7 @@ from app.rules.deadlines import REPORT_WINDOW_DAYS, respond_by
 from app.rules.engine import decide
 from app.rules.models import CaseFacts, Category, Decision, Person
 from app.rules.paragraphs import PARAGRAPHS, SOURCE_NAME, SOURCE_URL, Paragraph
-from app.rules.reasons import OUTCOME_TEXT, REASON_TEXT
+from app.rules.reasons import PUBLIC_TITLE, REASON_TEXT
 
 router = APIRouter(prefix="/api")
 
@@ -70,9 +70,9 @@ def _next_steps(form: CheckIn, decision: Decision, report_by: date) -> list[str]
         limit = f" by {day(report_by)}" if window_open else ""
         steps.append(f"Call 1930 or report at cybercrime.gov.in{limit}. Keep the reference number")
     if decision.outcome == "ELIGIBLE":
-        steps.append("Ask your bank to consider small-value compensation under paragraph 76T")
+        steps.append("Ask your bank to consider small-value compensation [76T]")
     if decision.outcome == "ZERO_LIABILITY":
-        steps.append(f"Ask your bank to reverse the amount under paragraph {decision.citations[0]}")
+        steps.append(f"Ask your bank to reverse the amount [{decision.citations[0]}]")
     if decision.outcome == "OFFICER_REVIEW":
         steps.append("Ask your bank to decide the case and give its reasons in writing")
     if decision.outcome == "NOT_ELIGIBLE":
@@ -119,7 +119,7 @@ def check(form: CheckIn) -> CheckOut:
         assumed = []
     return CheckOut(
         decision=decision,
-        title=OUTCOME_TEXT[decision.outcome],
+        title=PUBLIC_TITLE[decision.outcome],
         reason=REASON_TEXT[decision.reason],
         paragraphs=[PARAGRAPHS[p] for p in decision.citations],
         next_steps=_next_steps(form, decision, report_by),

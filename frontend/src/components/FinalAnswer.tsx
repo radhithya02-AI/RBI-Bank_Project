@@ -1,6 +1,7 @@
 /** The finished case: the approved calculation and the letter that was sent. */
 import { CATEGORY, CHOICE, day } from "../format";
 import type { CaseDetail } from "../types";
+import { Linked } from "./Citation";
 import { Passbook } from "./Passbook";
 import { Card, Notice } from "./ui";
 
@@ -21,7 +22,9 @@ export function FinalAnswer({ c, final }: { c: CaseDetail; final: NonNullable<Ca
           {final.category && CATEGORY[final.category]}. {CHOICE[final.choice]}.{final.letter_edited && " Letter checked again on approval."}
           {final.note && ` Note: ${final.note}`}
         </p>
-        <p className="text-small whitespace-pre-line">{final.letter}</p>
+        <p className="text-small whitespace-pre-line">
+          <Linked>{final.letter ?? ""}</Linked>
+        </p>
       </Card>
     </div>
   );

@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { api, message, useApi } from "../api";
-import { ParagraphList } from "../components/Citation";
+import { Cite, ParagraphList } from "../components/Citation";
 import { Evidence } from "../components/Evidence";
 import { FinalAnswer } from "../components/FinalAnswer";
 import { OfficerDesk } from "../components/OfficerDesk";
@@ -25,6 +25,26 @@ export function CasePage() {
   if (error) return <Notice tone="bad">{error}</Notice>;
   if (!c) return <Loading />;
   const done = c.status === "closed" || c.status === "manual";
+  const left = (
+    <>
+      <Card title="Complaint" aside="Untrusted text, secrets hidden">
+        <p className="whitespace-pre-line">{c.complaint}</p>
+      </Card>
+      {c.result && <Evidence result={c.result} received={c.received_at} />}
+    </>
+  );
+  const right = (
+    <>
+      {c.result && (
+        <Card title="Rules found for this case" aside="Best match first">
+          <ParagraphList ids={c.result.found.map((f) => f.id)} paragraphs={c.paragraphs} />
+        </Card>
+      )}
+      <Card title="Timeline">
+        <Timeline events={c.timeline} />
+      </Card>
+    </>
+  );
 
   return (
     <>
@@ -34,11 +54,11 @@ export function CasePage() {
       <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-2">
         <PageTitle sub={`${c.number}, ${c.customer}, ${c.account}`}>{c.title}</PageTitle>
         <p className="mb-6 flex items-baseline gap-3 md:flex-col md:items-end md:gap-1">
-          <span className={`font-mono text-title font-medium tabular-nums ${!done && c.days_left <= 14 ? "text-warn" : ""}`}>
+          <span className={`font-mono text-title whitespace-nowrap font-medium tabular-nums ${!done && c.days_left <= 14 ? "text-warn" : ""}`}>
             {done ? "Done" : `${c.days_left} days left`}
           </span>
           <span className="text-small text-ink-2">
-            {done ? "The limit was" : "Answer by"} {day(c.respond_by)} [76Q]
+            {done ? "The limit was" : "Answer by"} {day(c.respond_by)} <Cite id="76Q" />
           </span>
         </p>
       </div>
@@ -60,25 +80,14 @@ export function CasePage() {
 
       <div className="mt-6 flex flex-col gap-6">
         {c.final && <FinalAnswer c={c} final={c.final} />}
-        {c.status === "waiting_officer" && c.result && (
-          <OfficerDesk key={c.timeline.length} c={c} result={c.result} done={reload} />
+        {c.status === "waiting_officer" && c.result ? (
+          <OfficerDesk key={c.timeline.length} c={c} result={c.result} done={reload} left={left} right={right} />
+        ) : (
+          <div className="grid items-start gap-6 lg:grid-cols-2">
+            <div className="flex flex-col gap-6">{left}</div>
+            <div className="flex flex-col gap-6">{right}</div>
+          </div>
         )}
-        <div className="grid items-start gap-6 lg:grid-cols-2">
-          <Card title="Complaint" aside="Untrusted text, secrets hidden">
-            <p className="whitespace-pre-line">{c.complaint}</p>
-          </Card>
-          {c.result && <Evidence result={c.result} received={c.received_at} />}
-        </div>
-        <div className="grid items-start gap-6 lg:grid-cols-2">
-          {c.result && (
-            <Card title="Rules found for this case" aside="Best match first">
-              <ParagraphList ids={c.result.found.map((f) => f.id)} paragraphs={c.paragraphs} />
-            </Card>
-          )}
-          <Card title="Timeline">
-            <Timeline events={c.timeline} />
-          </Card>
-        </div>
       </div>
     </>
   );

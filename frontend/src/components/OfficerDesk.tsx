@@ -1,17 +1,32 @@
 /** The decision. The officer confirms facts and a route, the rules engine shows the result, and only then can it be approved. */
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { api, message } from "../api";
 import { CATEGORY, CHOICE, isZero } from "../format";
 import type { AgentResult, CaseDetail, Category, Choice, Decision, OfficerInput, Preview } from "../types";
+import { Linked } from "./Citation";
 import { Conditions } from "./Conditions";
 import { Passbook } from "./Passbook";
 import { Button, Card, Field, inputStyle, Notice, Option } from "./ui";
+
+const ROUTE_HINT: Partial<Record<Choice, string>> = {
+  waive: "The bank may do this for any reason it records [76P]",
+  customer_liable: "The letter must explain why [76S]",
+  split_after_report: "The bank bears every loss after the report [76O]",
+};
 
 function sameResult(a: Decision, b: Decision): boolean {
   return a.outcome === b.outcome && a.reason === b.reason && a.compensation === b.compensation && a.reversal === b.reversal;
 }
 
-export function OfficerDesk({ c, result, done }: { c: CaseDetail; result: AgentResult; done: () => void }) {
+interface Props {
+  c: CaseDetail;
+  result: AgentResult;
+  done: () => void;
+  left: ReactNode; // cards below the calculation
+  right: ReactNode; // cards below the decision
+}
+
+export function OfficerDesk({ c, result, done, left, right }: Props) {
   const [category, setCategory] = useState<Category | "">("");
   const [choice, setChoice] = useState<Choice>("rules");
   const [genuine, setGenuine] = useState(false);
@@ -86,27 +101,31 @@ export function OfficerDesk({ c, result, done }: { c: CaseDetail; result: AgentR
           <Notice tone="warn">
             <ul className="flex flex-col gap-1">
               {result.warnings.map((w) => (
-                <li key={w}>{w}</li>
+                <li key={w}>
+                  <Linked>{w}</Linked>
+                </li>
               ))}
             </ul>
           </Notice>
         )}
-        <Passbook decision={decision} heading={c.words.outcomes[decision.outcome]} reason={c.words.reasons[decision.reason] ?? ""} />
+        <Passbook decision={decision} heading={c.words.outcomes[decision.outcome]} reason={c.words.reasons[decision.reason] ?? ""} note="Provisional until you approve" />
         {decision.conditions.length > 0 && (
           <Card title="Conditions for compensation" aside="All eight must be met">
-            <Conditions items={decision.conditions} />
+            <Conditions items={decision.conditions} open={genuine ? undefined : { word: "To confirm", detail: "You confirm this before approving" }} />
             {decision.assumptions.map((a) => (
               <p key={a} className="mt-3 text-small text-ink-3">
-                {a}
+                <Linked>{a}</Linked>
               </p>
             ))}
           </Card>
         )}
+        {left}
       </div>
 
+      <div className="flex flex-col gap-6">
       <Card title="Your decision" aside="Nothing is final until you approve">
         <div className="flex flex-col gap-5">
-          <Field label="Who was at fault?" hint={`The agent suggests: ${CATEGORY[result.suggestion.category]}. The bank must be able to prove it [76K]`}>
+          <Field label="Who was at fault?" hint={<Linked>{`The agent suggests: ${CATEGORY[result.suggestion.category]}. The bank must be able to prove it [76K]`}</Linked>}>
             <select className={inputStyle} value={category} onChange={(e) => setCategory(e.target.value as Category | "")}>
               <option value="">Choose to confirm</option>
               {Object.entries(CATEGORY).map(([value, label]) => (
@@ -143,7 +162,7 @@ export function OfficerDesk({ c, result, done }: { c: CaseDetail; result: AgentR
             </Field>
           )}
 
-          <Field label="Route" hint={undecided ? "The rules do not settle this case, so you choose" : undefined}>
+          <Field label="Route" hint={<Linked>{ROUTE_HINT[choice] ?? (undecided ? "The rules do not settle this case, so you choose" : "")}</Linked>}>
             <select className={inputStyle} value={choice} onChange={(e) => setChoice(e.target.value as Choice)}>
               {(Object.keys(CHOICE) as Choice[])
                 .filter((x) => x !== "split_after_report" || !isZero(records.loss_after_report))
@@ -162,7 +181,7 @@ export function OfficerDesk({ c, result, done }: { c: CaseDetail; result: AgentR
               checked={genuine}
               onChange={(e) => setGenuine(e.target.checked)}
               label="I have established that this loss is genuine"
-              detail="Needed before any compensation is paid [76T]"
+              detail={<Linked>Needed before any compensation is paid [76T]</Linked>}
             />
           )}
 
@@ -190,7 +209,7 @@ export function OfficerDesk({ c, result, done }: { c: CaseDetail; result: AgentR
 
           {error && (
             <Notice tone="bad" role="alert">
-              {error}
+              <Linked>{error}</Linked>
             </Notice>
           )}
           <div className="flex flex-wrap gap-3">
@@ -207,6 +226,8 @@ export function OfficerDesk({ c, result, done }: { c: CaseDetail; result: AgentR
           <p className="text-small text-ink-3">Rejecting the draft takes the case out of the agent, to be handled by hand</p>
         </div>
       </Card>
+      {right}
+      </div>
     </div>
   );
 }

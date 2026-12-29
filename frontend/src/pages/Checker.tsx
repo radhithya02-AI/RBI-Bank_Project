@@ -1,7 +1,7 @@
 /** The public checker. A short form, answered by the rules engine alone. Nothing is saved. */
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api, message } from "../api";
-import { ParagraphList } from "../components/Citation";
+import { Linked, ParagraphList } from "../components/Citation";
 import { Conditions } from "../components/Conditions";
 import { DayRuler } from "../components/DayRuler";
 import { Passbook } from "../components/Passbook";
@@ -216,12 +216,13 @@ export function Checker() {
         </form>
       </div>
 
-      <section aria-live="polite" className="flex flex-col gap-6 lg:sticky lg:top-6">
+      <section aria-live="polite" className="flex flex-col gap-6">
         <h2 ref={resultHeading} tabIndex={-1} className="text-small font-medium text-ink-2">
           {answer ? "Your estimate" : "Example: Rs 40,000 lost after sharing an OTP, reported on day 2"}
         </h2>
         {shown && <Result answer={shown} full={answer !== null} />}
       </section>
+      {answer && <Details result={answer.result} />}
     </div>
   );
 }
@@ -242,44 +243,58 @@ function Result({ answer: { form, result }, full }: { answer: Answer; full: bool
               { label: "Reported to 1930 or the portal", date: form.portal_report_date || null },
             ]}
           />
-          {d.assumptions[0] && <p className="mt-3 text-small text-ink-3">{d.assumptions[0]}</p>}
+          {d.assumptions[0] && (
+            <p className="mt-3 text-small text-ink-3">
+              <Linked>{d.assumptions[0]}</Linked>
+            </p>
+          )}
         </div>
       )}
-      {full && <Details result={result} />}
+      {full && <NextSteps result={result} />}
     </>
   );
 }
 
-function Details({ result }: { result: CheckResult }) {
-  const d = result.decision;
+function NextSteps({ result }: { result: CheckResult }) {
   return (
-    <>
-      <div className="flex flex-col gap-3">
-        <h3 className="text-section">What to do next</h3>
-        <ol className="flex list-decimal flex-col gap-2 pl-5 marker:font-mono marker:text-small marker:text-ink-3">
-          {result.next_steps.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ol>
-        {result.respond_by && (
-          <p>
-            Your bank must answer by <strong className="font-medium">{day(result.respond_by)}</strong> [76Q]
-          </p>
-        )}
-      </div>
-      {d.conditions.length > 0 && (
-        <div>
-          <h3 className="mb-3 text-section">The eight conditions</h3>
-          <Conditions items={d.conditions} />
-        </div>
+    <div className="flex flex-col gap-3">
+      <h3 className="text-section">What to do next</h3>
+      <ol className="flex list-decimal flex-col gap-2 pl-5 marker:font-mono marker:text-small marker:text-ink-3">
+        {result.next_steps.map((s) => (
+          <li key={s}>
+            <Linked>{s}</Linked>
+          </li>
+        ))}
+      </ol>
+      {result.respond_by && (
+        <p>
+          Your bank must answer by <strong className="font-medium">{day(result.respond_by)}</strong> <Linked>[76Q]</Linked>
+        </p>
       )}
       {result.assumed.map((a) => (
-        <Notice key={a}>{a}</Notice>
+        <Notice key={a}>
+          <Linked>{a}</Linked>
+        </Notice>
       ))}
-      <div>
-        <h3 className="mb-3 text-section">The rules behind this</h3>
+    </div>
+  );
+}
+
+/** The full reasoning, below the form and the estimate. */
+function Details({ result }: { result: CheckResult }) {
+  const { conditions } = result.decision;
+  return (
+    <div className="grid items-start gap-x-16 gap-y-10 border-t border-line pt-10 lg:col-span-2 lg:grid-cols-2">
+      {conditions.length > 0 && (
+        <section>
+          <h2 className="mb-3 text-section">The eight conditions</h2>
+          <Conditions items={conditions} open={{ word: "Assumed", detail: "Your bank has to establish this" }} />
+        </section>
+      )}
+      <section>
+        <h2 className="mb-3 text-section">The rules behind this</h2>
         <ParagraphList ids={result.paragraphs.map((p) => p.id)} paragraphs={result.paragraphs} />
-      </div>
-    </>
+      </section>
+    </div>
   );
 }

@@ -1,5 +1,5 @@
 /** Small building blocks shared by every page, so the same thing always looks the same. */
-import { useEffect, useRef, type ComponentProps, type ReactNode } from "react";
+import { cloneElement, useEffect, useId, useRef, type ComponentProps, type ReactElement, type ReactNode } from "react";
 
 const BUTTON = {
   primary: "bg-accent text-surface hover:bg-accent-deep",
@@ -20,20 +20,28 @@ export function Button({ kind = "primary", className = "", ...rest }: ComponentP
 export const inputStyle =
   "min-h-11 w-full rounded-control border border-line-strong bg-surface px-3 text-body text-ink disabled:bg-raised disabled:text-ink-3";
 
-export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+/** A labelled input. The hint is tied to the input, so screen readers read it after the label. */
+export function Field({ label, hint, children }: { label: string; hint?: ReactNode; children: ReactElement<{ "aria-describedby"?: string }> }) {
+  const id = useId();
   return (
-    <label className="flex flex-col gap-1">
-      <span className="text-small font-medium">{label}</span>
-      {children}
-      {hint && <span className="text-small text-ink-3">{hint}</span>}
-    </label>
+    <div className="flex flex-col gap-1">
+      <label className="flex flex-col gap-1">
+        <span className="text-small font-medium">{label}</span>
+        {hint ? cloneElement(children, { "aria-describedby": id }) : children}
+      </label>
+      {hint && (
+        <p id={id} className="text-small text-ink-3">
+          {hint}
+        </p>
+      )}
+    </div>
   );
 }
 
 /** One choice in a list of radio buttons or tick boxes, large enough for a thumb. */
 export function Option({ label, detail, ...rest }: ComponentProps<"input"> & { label: ReactNode; detail?: ReactNode }) {
   return (
-    <label className="flex min-h-11 items-start gap-3 rounded-control border border-line bg-surface px-3 py-2.5 transition-colors hover:bg-raised has-checked:border-accent has-checked:bg-accent-soft has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
+    <label className="flex min-h-11 shrink-0 items-start gap-3 rounded-control border border-line bg-surface px-3 py-2.5 transition-colors hover:bg-raised has-checked:border-accent has-checked:bg-accent-soft has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
       <input {...rest} className="mt-1 size-4 shrink-0 accent-accent outline-none" />
       <span className="flex min-w-0 grow flex-col">
         <span>{label}</span>

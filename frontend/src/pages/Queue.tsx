@@ -7,7 +7,7 @@ import { Button, Loading, Notice, PageTitle } from "../components/ui";
 import { day, OUTCOME, rupees, STATUS } from "../format";
 import type { CaseSummary } from "../types";
 
-const COLUMNS = "md:grid-cols-[7rem_minmax(0,1fr)_7rem_9rem_10rem]";
+const COLUMNS = "md:grid-cols-[7rem_minmax(0,1fr)_7rem_10rem_10rem] md:gap-x-6";
 const SOON_DAYS = 14;
 
 export function Queue() {
@@ -34,11 +34,10 @@ export function Queue() {
   }
 
   const open = cases?.filter((c) => c.status !== "closed" && c.status !== "manual") ?? [];
-  const soon = open.filter((c) => c.days_left <= SOON_DAYS).length;
 
   return (
     <>
-      <PageTitle sub={cases ? `${open.length} open cases, ${soon} due within ${SOON_DAYS} days. Nearest deadline first` : undefined}>
+      <PageTitle sub={open[0] && `${open.length} open ${open.length === 1 ? "case" : "cases"}. The next answer is due in ${open[0].days_left} days`}>
         Officer queue
       </PageTitle>
       {(error ?? problem) && <Notice tone="bad">{error ?? problem}</Notice>}
@@ -53,7 +52,7 @@ export function Queue() {
       )}
       {cases && (
         <div className="overflow-hidden rounded-card border border-line bg-surface">
-          <div aria-hidden className={`hidden gap-4 border-b border-line bg-raised px-4 py-2 text-small text-ink-2 md:grid ${COLUMNS}`}>
+          <div aria-hidden className={`hidden gap-x-6 border-b border-line bg-raised px-4 py-2 text-small text-ink-2 md:grid ${COLUMNS}`}>
             <span>Answer due</span>
             <span>Case</span>
             <span className="text-right">Loss</span>

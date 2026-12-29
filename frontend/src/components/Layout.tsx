@@ -30,10 +30,10 @@ export function Layout({ children }: { children: ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-surface focus:p-3">
         Skip to the content
       </a>
-      <p className="bg-ink px-4 py-2 text-center text-small text-surface" role="note">
-        Independent demo. Synthetic data. Not legal advice. Not affiliated with RBI.
-      </p>
       <header className="border-b border-line bg-surface">
+        <p className="bg-ink px-4 py-2 text-center text-small text-surface">
+          Independent demo. Synthetic data. Not legal advice. Not affiliated with RBI.
+        </p>
         <div className="mx-auto flex min-h-14 max-w-7xl flex-wrap items-center justify-between gap-x-6 px-4 md:px-6">
           <NavLink to="/" className="flex min-h-11 items-center gap-2 text-lead font-semibold">
             <Mark />

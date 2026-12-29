@@ -3,12 +3,22 @@ import { figure, isZero } from "../format";
 import type { Decision } from "../types";
 import { Cite } from "./Citation";
 
-export function Passbook({ decision, heading, reason }: { decision: Decision; heading: string; reason: string }) {
+interface Props {
+  decision: Decision;
+  heading: string;
+  reason: string;
+  note?: string; // for example "Provisional until you approve"
+}
+
+export function Passbook({ decision, heading, reason, note }: Props) {
   const { steps } = decision;
   return (
     <div className="overflow-hidden rounded-card border border-line bg-surface shadow-slip">
       <div className="flex flex-col gap-1 border-b border-line px-5 py-4">
-        <p className="text-section font-medium">{heading}</p>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+          <p className="text-section font-medium">{heading}</p>
+          {note && <p className="text-small text-ink-3">{note}</p>}
+        </div>
         <p className="text-small text-ink-2">{reason}</p>
       </div>
       {steps.length > 0 && (
@@ -28,7 +38,7 @@ export function Passbook({ decision, heading, reason }: { decision: Decision; he
                 <tr key={s.label} className={last ? "border-t-4 border-double border-ink" : "border-b border-line"}>
                   <th scope="row" className={`py-2.5 pr-2 pl-5 text-left ${last ? "font-medium" : "font-normal"}`}>
                     {s.label}
-                    {s.detail && <span className="block font-sans text-label text-ink-3">{s.detail}</span>}
+                    {s.detail && <span className="block font-sans text-label font-normal text-ink-3">{s.detail}</span>}
                   </th>
                   <td className="border-l border-margin px-2">
                     <Cite id={s.para} />
