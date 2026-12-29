@@ -1,0 +1,90 @@
+"""The four things the website can ask the agent to do: start, preview, act, answer."""
+
+from langgraph.types import Command
+from sqlalchemy import select, update
+
+from app.agent import records
+from app.agent.graph import build_graph
+from app.agent.memory import checkpointer
+from app.agent.provider import Provider
+from app.agent.review import CannotApprove, OfficerInput, check_can_approve, resolve
+from app.agent.selfcheck import check_letter
+from app.bank.models import Case
+from app.db import session
+from app.rules.models import Decision
+
+
+class WrongStatus(Exception):
+    """The case is not at the right step for this action."""
+
+
+def _config(case_id: str) -> dict:
+    return {"configurable": {"thread_id": case_id}}
+
+
+def _claim(case_id: str, expected: str) -> None:
+    """Move the case to "working", but only from the expected status. This stops double clicks."""
+    with session() as db:
+        changed = db.execute(
+            update(Case).where(Case.id == case_id, Case.status == expected).values(status="working")
+        )
+        if changed.rowcount != 1:
+            raise WrongStatus(f"This case is not {expected.replace('_', ' ')}")
+
+
+def _run(case_id: str, was: str, provider: Provider | None, step: object) -> None:
+    """Run the graph until its next pause. If it breaks, put the old status back so it can be retried."""
+    try:
+        build_graph(checkpointer(), provider).invoke(step, _config(case_id))
+    except Exception:
+        with session() as db:
+            db.execute(update(Case).where(Case.id == case_id, Case.status == "working").values(status=was))
+        raise
+
+
+def start(case_id: str, provider: Provider | None = None) -> None:
+    """Run the agent on a new case, up to the officer's desk."""
+    _claim(case_id, "new")
+    _run(case_id, "new", provider, {"case_id": case_id})
+
+
+def _state(case_id: str) -> dict:
+    return build_graph(checkpointer()).get_state(_config(case_id)).values
+
+
+def preview(case_id: str, officer: OfficerInput) -> tuple[Decision, str]:
+    """Show what a choice would lead to, without saving anything."""
+    decision, _, letter = resolve(_state(case_id), officer)
+    return decision, letter
+
+
+def act(case_id: str, officer: OfficerInput, provider: Provider | None = None) -> None:
+    """Record the officer's action and let the graph continue."""
+    if officer.action == "approve":
+        decision, context, letter = resolve(_state(case_id), officer)
+        check_can_approve(decision, officer)
+        if problems := check_letter(officer.letter or letter, context):
+            raise CannotApprove("The letter does not match the decision: " + "; ".join(problems))
+    elif not officer.note.strip():
+        raise CannotApprove("Write a short note first")
+
+    _claim(case_id, "waiting_officer")
+    if officer.action == "ask":
+        records.log(case_id, "officer", "Officer asked the customer", officer.note)
+    _run(case_id, "waiting_officer", provider, Command(resume=officer.model_dump(mode="json")))
+    if officer.action == "ask":
+        with session() as db:
+            db.get_one(Case, case_id).status = "waiting_customer"
+
+
+def answer(case_id: str, reply: dict, provider: Provider | None = None) -> None:
+    """Pass the customer's answer on. The agent then reads the whole case again."""
+    _claim(case_id, "waiting_customer")
+    _run(case_id, "waiting_customer", provider, Command(resume=reply))
+
+
+def recover_interrupted() -> None:
+    """After a crash, put cases that were being worked on back to their last safe status."""
+    with session() as db:
+        for case in db.scalars(select(Case).where(Case.status == "working")):
+            case.status = "waiting_officer" if case.result else "new"

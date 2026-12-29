@@ -25,3 +25,15 @@ Ordinary technical choices, with the reason. Newest phase at the bottom.
 - **The MCP server runs inside the app** and is called through the real MCP client. `MCP_SERVER_URL` points the agent at a separate server instead.
 - **MCP SDK v2.** The class is `MCPServer`; older tutorials call it `FastMCP`.
 - **Stories carry their expected result**, written before the agent existed.
+
+## Phase 3: Agent
+- **The model's category must agree with the evidence.** If the model says one thing and the bank records point elsewhere, the category becomes "unclear" and an officer decides. This also limits what a manipulated model could do.
+- **Amounts and fraud dates come from bank records**, not from the complaint. A mismatch is shown as a warning.
+- **"Genuine loss" is provisional** until the officer ticks it. Compensation cannot be approved without that.
+- **Officer routes, not typed amounts.** For unclear cases the officer can waive liability [76P], find the customer liable, or split a loss that continued after the report [76O]. Code works out the amount each time.
+- **Splitting a loss after the report** treats the earlier part as its own loss for the Rs 50,000 limit. This is our assumption, shown on screen and confirmed by the officer.
+- **Reject** means the officer takes the case over by hand. No letter is sent.
+- **Self-check** looks at every number, date and paragraph in a letter. Two failed drafts lead to the standard letter.
+- **BM25 is written out in one short file**, so there is no extra library and it can be explained line by line. No embeddings: nothing so far shows they would help.
+- **A model failure of any kind**, including a refusal or the daily limit, switches that one step to offline mode and says so on the case. No second model is called.
+- **Low effort setting** for the model: extraction and short letters do not need long reasoning. To be checked in the live evaluation.
