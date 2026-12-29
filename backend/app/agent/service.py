@@ -1,5 +1,7 @@
 """The four things the website can ask the agent to do: start, preview, act, answer."""
 
+from collections.abc import Callable
+
 from langgraph.types import Command
 from sqlalchemy import select, update
 
@@ -36,7 +38,8 @@ def _run(case_id: str, was: str, provider: Provider | None, step: object) -> Non
     """Run the graph until its next pause. If it breaks, put the old status back so it can be retried."""
     try:
         build_graph(checkpointer(), provider).invoke(step, _config(case_id))
-    except Exception:
+    except Exception as error:
+        records.log(case_id, "agent", "Agent stopped", f"{type(error).__name__}. The case can be tried again")
         with session() as db:
             db.execute(update(Case).where(Case.id == case_id, Case.status == "working").values(status=was))
         raise
@@ -46,6 +49,12 @@ def start(case_id: str, provider: Provider | None = None) -> None:
     """Run the agent on a new case, up to the officer's desk."""
     _claim(case_id, "new")
     _run(case_id, "new", provider, {"case_id": case_id})
+
+
+def start_later(case_id: str) -> Callable[[], None]:
+    """Mark the case as being worked on now, and return the work to do in the background."""
+    _claim(case_id, "new")
+    return lambda: _run(case_id, "new", None, {"case_id": case_id})
 
 
 def _state(case_id: str) -> dict:
@@ -81,6 +90,12 @@ def answer(case_id: str, reply: dict, provider: Provider | None = None) -> None:
     """Pass the customer's answer on. The agent then reads the whole case again."""
     _claim(case_id, "waiting_customer")
     _run(case_id, "waiting_customer", provider, Command(resume=reply))
+
+
+def answer_later(case_id: str, reply: dict) -> Callable[[], None]:
+    """Like `answer`, with the agent's work returned to run in the background."""
+    _claim(case_id, "waiting_customer")
+    return lambda: _run(case_id, "waiting_customer", None, Command(resume=reply))
 
 
 def recover_interrupted() -> None:
