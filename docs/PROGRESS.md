@@ -44,6 +44,6 @@
 - `backend/app/api/protect.py`: request limit, size limit and browser safety headers. `backend/app/bank/reset.py`: the daily reset.
 - `Dockerfile`, `render.yaml`, `.env.example`, MIT licence and `scripts/smoke.py`. GitHub Actions builds the container and runs the smoke test in it.
 - The production build also passed the smoke test here, with SQLite and with Postgres 16.
-- README with screenshots, `docs/LAUNCH.md`, and the interview guide corrected to the real files and scores.
+- README with screenshots and `docs/LAUNCH.md`.
 - Not done, because only the owner can: deploying, the live AI run, the video and the posts. See `docs/NEEDS_OWNER.md`.
 - A last check against the project rules found that an officer's note and a customer's answer reached the agent's saved state before masking. Fixed, with a test that searches the saved files.

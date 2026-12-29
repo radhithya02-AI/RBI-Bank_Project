@@ -72,4 +72,4 @@ Record the screen at normal speed. Speak slowly.
 - [ ] The smoke test passes on the live address
 - [ ] The banner is on every page
 - [ ] No number in the post or video is missing from `docs/EVAL_REPORT.md`
-- [ ] You can explain each part in your own words (`docs/INTERVIEW_GUIDE.md`)
+- [ ] You can explain each part in your own words

@@ -77,7 +77,6 @@ Add a manual GitHub Actions workflow `live-eval.yml` that uses the `LLM_API_KEY`
 - Rate limit per visitor, daily model-spend cap that falls back to offline mode, input size limits, security headers, separate data per demo visitor, daily reset.
 - `Dockerfile`, `render.yaml`, CI workflow, MIT licence, `.env.example`.
 - README: problem, 30-second demo steps, screenshots, architecture diagram, results, limits, how to run.
-- `docs/INTERVIEW_GUIDE.md` already exists. Correct it to match what was really built: file names, any changed choice, and the real scores in the marked places. Keep the simple language.
 - `docs/LAUNCH.md`: exact deploy steps, 2-minute video script, LinkedIn post draft, message template for banking software companies. Use placeholders for the live link and for any result not yet measured.
 **Done when:** the container builds or, if Docker is unavailable, the production build starts and passes a smoke test, and a fresh clone runs with the README steps.
 
