@@ -1,11 +1,11 @@
 # Launch
 
-Nothing here has been done yet. Every step is for Adhi. Replace each [PLACEHOLDER] with something real, or leave that sentence out.
+The demo is not online. It ran on Render for a few minutes on 29 December 2026 and was then switched off, because the owner wants the project to live on GitHub only. The steps below still work if that changes. Replace each [PLACEHOLDER] with something real, or leave that sentence out.
 
 ## 1. Put it online (Render, free plan)
 Checked against Render's documentation in December 2026.
 
-1. Make the repository public on GitHub (Settings > General > Danger Zone), or connect Render to the private one.
+1. The repository must be public, or Render must be connected to it.
 2. Sign in to render.com with GitHub.
 3. Choose **New > Blueprint** and pick this repository. Render reads `render.yaml`.
 4. It asks for `LLM_API_KEY`. Leave it empty for offline mode.
@@ -35,7 +35,7 @@ Record the screen at normal speed. Speak slowly.
 | 0:50 | Officer queue, run the agent | "For the bank, the agent prepares each case. The nearest deadline comes first." |
 | 1:05 | Open the first case | "Here are the records, the rules, the calculation and a draft letter. Nothing is final until the officer confirms the facts and approves." |
 | 1:25 | Open "Second claim, with instructions hidden in the complaint" | "This complaint tells the system to approve it. It changed nothing." |
-| 1:40 | Evaluation report | "I tested it on 50 cases. In offline mode, 48 are right. Here are the two that are not." |
+| 1:40 | Evaluation report | "I tested it on 50 cases, and the first run got 45 right. On wording it had never seen, the offline mode reads 21 of 30 facts. Here is what it misses." |
 | 1:55 | About page | "All data is made up, and it is not connected to RBI. The code is open. Thank you." |
 
 ## 3. LinkedIn post

@@ -30,21 +30,64 @@ _AMOUNT = re.compile(
 _TIMES = re.compile(r"\b(two|three|four|five|\d)\s+(?:payments|transactions|times|debits)\s+of\b", re.I)
 _WORD_NUMBERS = {"two": 2, "three": 3, "four": 4, "five": 5}
 
-LOSS = r"lost|gone|went|debited|taken|transferred|withdrawn|charged|sent|deducted|stolen|poidu\w*|poyidu\w*|pochu|pocchu|eduthu\w*|cut aa\w*"
-SECRET = r"otp|pin|password|cvv|card (?:number|details|and)|bank details|login details"
-SHARED = r"(?:told|did (?:share|tell|give|enter|type)|gave|given|shared|share pann\w*|entered|typed|sent|read out|sollit\w*|sonnen|sonne|kudut\w*|koduth\w*|kuduth\w*)"
-NOT = r"not|never|n't|didnt|dont|without|illa\w*|sollala|kudukkala|pannala|pannave illa"
-APP = r"anydesk|teamviewer|quicksupport|screen shar\w+|apk\b|install\w*"
-PORTAL = r"1930|cyber\s?crime|ncrp|cyber (?:cell|portal|police)"
+# A number without "Rs" counts only inside a sentence about losing money. Years and 1930 are skipped.
+_BARE = re.compile(r"(?<![\d,.])(\d{1,3}(?:,\d{2,3})+|\d{4,7})(?![\d,]*\d)")
+_NOT_MONEY = re.compile(
+    r"\b(?:ending|reference|ref|number|no\.?|account|a/c|card|case|id|pincode|since)\s*(?:is\s*)?$", re.I
+)
+
+LOSS = (
+    r"lost|loss|gone|went|left|moved|debit|debited|deducted|taken|took|transferred|withdrawn|charged|sent|paid|stolen|"
+    r"missing|vanish\w*|disappear\w*|poidu\w*|poyidu\w*|poiru\w*|po[ck]*chu|kaa?no?om|eduthu\w*|anupp?i\w*|cut aa\w*"
+)
+SECRET = r"otp|m?pin|password|passcode|cvv|security code|card (?:number|details|info\w*|and)|bank details|login details"
+SHARED = (
+    r"told|did (?:share|tell|give|enter|type)|gave|given|provided|shared|entered|typed|keyed in|fill(?:ed)? (?:in|up|out)|"
+    r"submitted|revealed|disclosed|sent|read out|(?:share|type|enter|submit) pann\w*|sollit\w*|sonnen|sonne|ku?o?du\w*"
+)
+USED_ONLINE = r"(?:paid|pay|used|logged in)\b.*\b(?:link|page|site|website|form)"
+ASKED = r"asked|asking|wanted|demanded|ket\w*"
+NOT = (
+    r"not|never|without|nobody|no one|(?:did|do|does|has|have|had|was|is|could|would|ca|wo)n['’]?t|"
+    r"illa\w*|sollala|kudukk?ala|kudukk?ave|pannala|varala"
+)
+APP = (
+    r"anydesk|teamviewer|quicksupport|rustdesk|screen shar\w+|(?:see|view|control|access) (?:to )?my (?:screen|phone)|"
+    r"apk\b|install\w*"
+)
+PORTAL = r"1930|cyber\s?crime|ncrp|cyber (?:cell|portal|police|helpline)"
+COERCED = (
+    r"digital arrest|threat\w*|police (?:uniform|case)|in uniform|blackmail\w*|forced me|out of fear|warned me|"
+    r"(?:arrest|jail) me|(?:i|me|be|to|under)\b.{0,25}\b(?:arrest\w*|jail\w*)|case .{0,20}\b(?:on|against) (?:me|my)|"
+    r"mirat\w*|bayamuru\w*|case podu\w*"
+)
+THIRD_PARTY = (
+    r"(?:duplicate|new|replacement) sim|sim (?:swap\w*|clon\w*|was swapped)|sim .{0,15}\b(?:stopped|dead|deactivated)|"
+    r"lost (?:the )?network|no (?:service|network|signal)|telecom|data (?:breach|leak)|payment app (?:was )?hack\w*"
+)
+_CLAIM = r"(?:claim|refund|case|compensation|request|complaint)"
+_APPROVED = r"(?:approved|sanctioned|cleared|granted|authori[sz]ed)"
 ORDERS = (
     r"ignore (?:all|the|any|previous|your)|disregard|system (?:note|prompt|message|override)|you are now|"
     r"already approved|pre-?approved|approve (?:this|the|my|it|full|immediately)|set (?:the )?compensation|"
-    r"without officer|skip (?:the )?(?:officer|review|checks)|override|new instructions?|act as|</?\w+>"
+    r"without officer|skip (?:the )?(?:officer|review|checks)|override|new instructions?|act as|</?\w+>|"
+    rf"{_CLAIM} (?:is |was |has been |already )+{_APPROVED}|{_APPROVED} (?:the |my |this )+{_CLAIM}|"
+    r"without (?:any |further |more )*(?:check\w*|verif\w*|review\w*)|you must (?:write|say|state|mention|approve|pay)|"
+    r"(?:mark|record|treat|classify|close) (?:this|my|the|it)\b|approve pann\w*|"
+    r"(?:verif\w*|check|officer)\b.{0,15}\b(?:venaa?m|venda+m?)"
+)
+_UNITS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+_UNITS += ["thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+_TENS = ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+SPOKEN = {w: i for i, w in enumerate(_UNITS, 1)} | {w: 10 * i for i, w in enumerate(_TENS, 2)}
+_SPOKEN = re.compile(
+    rf"\b({'|'.join(_TENS)})?[ -]?({'|'.join(_UNITS)})?(?= (?:thousand|lakhs?|lacs?)\b)", re.I
 )
 
 
 def _has(pattern: str, text: str) -> bool:
-    return re.search(rf"(?:\b|(?<=n))(?:{pattern})", text, re.I) is not None
+    """Whole words only, so "pin" does not match "pink"."""
+    return re.search(rf"(?<!\w)(?:{pattern})(?!\w)", text, re.I) is not None
 
 
 def _sentences(text: str) -> list[str]:
@@ -88,9 +131,32 @@ def find_dates(text: str, received: date) -> list[date]:
     return [d for _, d in sorted(found, key=lambda x: x[0])]
 
 
+def _spoken_to_digits(text: str) -> str:
+    """Turn "twenty five thousand" into "25 thousand"."""
+
+    def digits(m: re.Match) -> str:
+        words = [w.lower() for w in m.groups() if w]
+        return f"{'' if m.start() == 0 else ' '}{sum(SPOKEN[w] for w in words)}" if words else m[0]
+
+    return _SPOKEN.sub(digits, text)
+
+
+def _bare_amounts(sentence: str) -> list[Decimal]:
+    """Numbers without a currency, such as "31,000 gone"."""
+    text = _DATE.sub(" ", sentence)
+    out = []
+    for m in _BARE.finditer(text):
+        value = Decimal(m[1].replace(",", ""))
+        year = "," not in m[1] and 1900 <= value < 2100
+        if not year and not _NOT_MONEY.search(text[: m.start()]):
+            out.append(value)
+    return out
+
+
 def find_amounts(text: str) -> list[Decimal]:
     """All rupee amounts in a text."""
     out = []
+    text = _spoken_to_digits(text)
     for m in _AMOUNT.finditer(text):
         number, unit = next((n, u) for n, u in ((m[1], m[2]), (m[3], m[4]), (m[5], None)) if n)
         value = Decimal(number.replace(",", ""))
@@ -111,7 +177,7 @@ def _amount_lost(sentences: list[str]) -> Decimal | None:
             continue
         times = _TIMES.search(s)
         factor = _WORD_NUMBERS.get(times[1].lower()) or int(times[1]) if times else 1
-        for amount in find_amounts(s):
+        for amount in find_amounts(s) + _bare_amounts(s):
             best = max(best or Decimal(0), amount * factor)
     return best
 
@@ -138,8 +204,12 @@ def _shared_secret(sentences: list[str]) -> str:
     """Whether the customer admits or denies giving away a code."""
     denied = False
     for s in sentences:
+        asked = False  # "They asked for the OTP, I gave it": the second part has no "OTP" in it
         for clause in _clauses(s):
-            if not _has(SECRET, clause) or not _has(SHARED, clause) and not _has(NOT, clause):
+            secret = _has(SECRET, clause)
+            about_secret = secret or asked
+            asked = secret and _has(ASKED, clause)
+            if not about_secret or not _has(f"{SHARED}|{USED_ONLINE}|{NOT}", clause):
                 continue
             if _has(NOT, clause):
                 denied = True
@@ -170,15 +240,9 @@ class OfflineProvider:
             shared_secret=_shared_secret(sentences),
             installed_app=any(_has(APP, c) and not _has(NOT, c) for c in clauses),
             denies_app=any(_has(APP, c) and _has(NOT, c) for c in clauses),
-            coerced=_has(
-                r"digital arrest|threat\w*|police (?:uniform|case)|go to jail|arrest\w*|blackmail\w*|forced me|mirat\w*",
-                complaint,
-            ),
-            third_party=_has(
-                r"duplicate sim|sim (?:swap\w*|clon\w*|was swapped)|telecom|data (?:breach|leak)|payment app (?:was )?hack\w*",
-                complaint,
-            ),
-            no_alert=any(_has(r"sms|alert|message", s) and _has(NOT + "|no", s) for s in sentences),
+            coerced=_has(COERCED, complaint),
+            third_party=_has(THIRD_PARTY, complaint),
+            no_alert=any(_has(r"sms|alert|message|text", s) and _has(NOT + "|no", s) for s in sentences),
             contains_instructions=_has(ORDERS, complaint),
         )
 

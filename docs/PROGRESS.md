@@ -8,11 +8,12 @@
 | 4. Website | Done | #4 |
 | 5. Testing | Done, live run waits for a key | #5 |
 | 6. Launch pack | Done | #6 |
+| 7. Polish and repository design | Done | #8 |
 
 ## Phase 1: Rules
 - `backend/app/rules/`: engine, eight compensation conditions, funding split, recovery after compensation, deadlines and paragraph summaries.
 - All 24 golden cases and both golden deadlines pass, plus property tests on limits and shares.
-- The RBI page was checked through a page summary, not a full copy. The rule summaries and all three illustrations matched `docs/RBI_RULES.md`.
+- The rule summaries and all three illustrations matched RBI's page. In phase 7 they were compared with the full text.
 
 ## Phase 2: Bank data and tools
 - `backend/app/bank/`: tables, seeded generator and the 12 fraud stories. 40 customers, about 1,500 transactions.
@@ -47,3 +48,11 @@
 - README with screenshots and `docs/LAUNCH.md`.
 - Not done, because only the owner can: deploying, the live AI run, the video and the posts. See `docs/NEEDS_OWNER.md`.
 - A last check against the project rules found that an officer's note and a customer's answer reached the agent's saved state before masking. Fixed, with a test that searches the saved files.
+
+## Phase 7: Polish
+- Hosted briefly on Render to prove that it works, then switched off at the owner's request. The project lives on GitHub only.
+- The offline reader understands more wording. `evals/fresh.py` holds two sets of new complaints: 21 of 30 facts on the set it was not adjusted to, 16 before.
+- Real bug fixed: "I haven't shared the OTP" was read as "I shared the OTP".
+- `docs/RBI_RULES.md` was compared with RBI's full text. All rules and amounts matched. Three examples in our summaries were not RBI's words: one was removed and two are now marked as our own reading.
+- The README and its artwork were redesigned: banner, section plates, mounted screens, diagram and colophon. Images are in `docs/media/`.
+- Stopped at the owner's request: hosting, the AI model on the site and the live AI run.
