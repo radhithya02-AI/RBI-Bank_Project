@@ -35,7 +35,7 @@ def decide(facts: CaseFacts) -> Decision:
 
     match facts.category:
         case "bank_negligence":
-            return _zero_liability(facts, "bank_negligence", ["76L", "4(20B)", "76R"])
+            return zero_liability(facts, "bank_negligence", ["76L", "4(20B)", "76R"])
         case "third_party_breach":
             return _third_party(facts)
         case "customer_negligence":
@@ -50,7 +50,7 @@ def _review(reason: str, citations: list[str]) -> Decision:
     return Decision(outcome="OFFICER_REVIEW", reason=reason, citations=citations)
 
 
-def _zero_liability(facts: CaseFacts, reason: str, citations: list[str]) -> Decision:
+def zero_liability(facts: CaseFacts, reason: str, citations: list[str]) -> Decision:
     """The customer pays nothing. Money already recovered is not paid twice."""
     reversal = facts.gross - facts.recovery_before
     para = citations[0]
@@ -74,7 +74,7 @@ def _zero_liability(facts: CaseFacts, reason: str, citations: list[str]) -> Deci
 
 def _third_party(facts: CaseFacts) -> Decision:
     if in_report_window(facts.occurred, facts.bank_reported):
-        decision = _zero_liability(facts, "third_party_reported_in_time", ["76M", "4(26.1A)", "76R"])
+        decision = zero_liability(facts, "third_party_reported_in_time", ["76M", "4(26.1A)", "76R"])
     else:
         decision = _review("third_party_reported_late", ["76M", "4(26.1A)"])
     decision.assumptions = [DAY_COUNT_ASSUMPTION]

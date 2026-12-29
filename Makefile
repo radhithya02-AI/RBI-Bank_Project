@@ -9,7 +9,7 @@ setup:
 	$(BIN)/pip install --quiet -r requirements-dev.txt
 
 test:
-	$(BIN)/pytest -q
+	$(BIN)/pytest -q -n auto
 
 lint:
 	$(BIN)/ruff check .
