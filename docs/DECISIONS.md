@@ -53,3 +53,10 @@ Ordinary technical choices, with the reason. Newest phase at the bottom.
 - **Injection resistance compares twins.** Each attack case also runs without its attack text, and the result must be the same.
 - **A customer's claim alone does not settle whose fault it was.** An admission does count, because it is against the customer's own interest.
 - **Known wording gaps stay in the report** instead of being patched with the test's own words.
+
+## Phase 6: Launch pack
+- **Request limits live in memory and go by address.** Enough for one small server. The address can be faked, so the spending limits are the real guard against cost.
+- **The daily reset runs on the first visit of each day**, so no scheduler is needed.
+- **SQLite on the free Render plan.** Its files disappear when the service sleeps, which is fine for made-up data that is rebuilt at start. Postgres works through `DATABASE_URL`.
+- **No public API documentation page.** It loads scripts from another site, which our browser safety headers forbid. The description is at `/api/openapi.json`.
+- **The container is built and tested on GitHub**, because the build machine had no Docker.

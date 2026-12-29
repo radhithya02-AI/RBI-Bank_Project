@@ -7,7 +7,7 @@
 | 3. Agent | Done | #3 |
 | 4. Website | Done | #4 |
 | 5. Testing | Done, live run waits for a key | #5 |
-| 6. Launch pack | Next | |
+| 6. Launch pack | Done | #6 |
 
 ## Phase 1: Rules
 - `backend/app/rules/`: engine, eight compensation conditions, funding split, recovery after compensation, deadlines and paragraph summaries.
@@ -39,3 +39,10 @@
 - `make eval` runs them in about 15 seconds and writes `docs/EVAL_REPORT.md`, with every failure listed.
 - First run 45 of 50 on rules accuracy. Three real bugs fixed, now 48 of 50. The other two are left and explained in the report.
 - `.github/workflows/live-eval.yml` runs the same cases with the AI model. Not run yet: it needs the owner's key.
+
+## Phase 6: Launch pack
+- `backend/app/api/protect.py`: request limit, size limit and browser safety headers. `backend/app/bank/reset.py`: the daily reset.
+- `Dockerfile`, `render.yaml`, `.env.example`, MIT licence and `scripts/smoke.py`. GitHub Actions builds the container and runs the smoke test in it.
+- The production build also passed the smoke test here, with SQLite and with Postgres 16.
+- README with screenshots, `docs/LAUNCH.md`, and the interview guide corrected to the real files and scores.
+- Not done, because only the owner can: deploying, the live AI run, the video and the posts. See `docs/NEEDS_OWNER.md`.
