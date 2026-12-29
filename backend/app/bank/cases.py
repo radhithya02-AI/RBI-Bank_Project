@@ -10,6 +10,8 @@ from app.db import session
 from app.privacy import mask
 from app.rules.deadlines import respond_by
 
+MAX_CASES = 40  # per visitor, including the 12 ready-made ones
+
 
 class CannotFile(ValueError):
     """The complaint cannot be registered. The message says why."""
@@ -38,6 +40,8 @@ def file_complaint(
             raise CannotFile("The 1930 report date cannot be in the future")
 
         cases = list(db.scalars(select(Case).where(Case.workspace == workspace)))
+        if len(cases) >= MAX_CASES:
+            raise CannotFile("This demo allows 40 cases a day for each visitor")
         for case in cases:
             if set(case.disputed_ids) & set(transaction_ids):
                 raise CannotFile(f"One of these payments is already part of case {case.number}")

@@ -13,6 +13,7 @@ from app.agent import service
 from app.agent.provider import live_mode
 from app.agent.review import CannotApprove, ChoiceNotAllowed
 from app.api import demo, public
+from app.api.protect import protect
 from app.bank.cases import CannotFile
 from app.bank.seed import ensure_seeded
 from app.clock import demo_today
@@ -29,8 +30,13 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(
-    title="Fraud Claims Agent", lifespan=lifespan, docs_url="/api/docs", openapi_url="/api/openapi.json"
+    title="Fraud Claims Agent",
+    lifespan=lifespan,
+    docs_url=None,
+    redoc_url=None,
+    openapi_url="/api/openapi.json",
 )
+protect(app)
 app.include_router(public.router)
 app.include_router(demo.router)
 
