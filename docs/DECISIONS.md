@@ -16,3 +16,12 @@ Ordinary technical choices, with the reason. Newest phase at the bottom.
 - **After 1 January 2028** the scheme year is over, so the case is not eligible. 1 January 2028 itself is unclear and goes to an officer.
 - **Any loss after the report** in a customer negligence case goes to an officer, as listed under the unclear points.
 - **A report dated before the fraud** is a conflict and goes to an officer.
+
+## Phase 2: Bank data and tools
+- **Demo date.** The data sits in early 2027, so the demo has a fixed "today" (1 March 2027, `DEMO_DATE`). Otherwise deadlines would look overdue as real time passes.
+- **Money is stored as whole paise.** SQLite has no exact decimal type.
+- **Workspaces.** Bank records are shared and read-only. Cases, notes and payouts belong to one visitor's workspace, which prepares for "separate data per demo visitor" in phase 6.
+- **Masking moved up from phase 3**, because complaints are first saved here.
+- **The MCP server runs inside the app** and is called through the real MCP client. `MCP_SERVER_URL` points the agent at a separate server instead.
+- **MCP SDK v2.** The class is `MCPServer`; older tutorials call it `FastMCP`.
+- **Stories carry their expected result**, written before the agent existed.
