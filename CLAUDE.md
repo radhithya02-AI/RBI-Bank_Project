@@ -22,7 +22,7 @@ An independent, open-source demo that helps a bank officer handle online-fraud c
 ## Code style
 - Python 3.12, type hints, ruff, pytest. Money as `Decimal`, never `float`. Dates as `date`, India time.
 - TypeScript strict, React, Vite, Tailwind CSS. Design follows `.claude/skills/unslop/SKILL.md`; decisions live in `docs/DESIGN.md`.
-- Small files, plain names. Adhi must be able to explain every file in an interview, so prefer simple code over clever code.
+- Small files, plain names. Adhi must be able to explain every file, so prefer simple code over clever code.
 - Short docstring on each module: what it does and why it exists.
 
 ## Commands (create these in the Makefile)
