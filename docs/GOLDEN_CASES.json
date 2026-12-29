@@ -1,0 +1,34 @@
+{
+ "note": "Expected results were written from the RBI text, not from the app's code. Do not edit an expected value to make a test pass. RBI-1, RBI-2 and RBI-3 are RBI's own illustrations.",
+ "defaults": {"category":"customer_negligence","person":"individual","bona_fide":true,"prior_compensation":false,"cross_border":false,"occurred":"2027-02-01","bank_reported":"2027-02-03","ncrp_reported":"2027-02-03","recovery_before":0,"recovery_after":0},
+ "cases": [
+  {"id":"RBI-1","in":{"gross":40000,"recovery_before":15000},"out":{"compensation":21250,"rbi":16250,"customer_bank":2500,"beneficiary_bank":2500}},
+  {"id":"RBI-2","in":{"gross":40000,"recovery_after":40000},"out":{"compensation":25000,"rbi":19118,"customer_bank":2941,"beneficiary_bank":2941,"extra_to_customer":15000,"back_rbi":19118,"back_customer_bank":2941,"back_beneficiary_bank":2941}},
+  {"id":"RBI-3","in":{"gross":40000,"recovery_after":15000},"out":{"compensation":25000,"extra_to_customer":11250,"back_rbi":2868,"back_customer_bank":441,"back_beneficiary_bank":441}},
+  {"id":"SMALL","in":{"gross":10000},"out":{"compensation":8500,"rbi":6500,"customer_bank":1000,"beneficiary_bank":1000}},
+  {"id":"LIMIT-50000","in":{"gross":50000},"out":{"compensation":25000}},
+  {"id":"OVER-50000","in":{"gross":50001},"out":{"compensation":0,"outcome":"NOT_ELIGIBLE","reason":"gross_loss_above_limit"}},
+  {"id":"GROSS-NOT-NET","in":{"gross":60000,"recovery_before":20000},"out":{"compensation":0,"outcome":"NOT_ELIGIBLE","reason":"gross_loss_above_limit"}},
+  {"id":"CROSS-SMALL","in":{"gross":10000,"cross_border":true},"out":{"compensation":8500,"rbi":6500,"customer_bank":2000,"beneficiary_bank":0}},
+  {"id":"CROSS-CAP","in":{"gross":45000,"cross_border":true},"out":{"compensation":25000,"rbi":19118,"customer_bank":5882,"beneficiary_bank":0}},
+  {"id":"DAY-5","in":{"gross":10000,"bank_reported":"2027-02-06","ncrp_reported":"2027-02-06"},"out":{"compensation":8500}},
+  {"id":"DAY-6-BANK","in":{"gross":10000,"bank_reported":"2027-02-07"},"out":{"compensation":0,"outcome":"NOT_ELIGIBLE","reason":"late_report_to_bank"}},
+  {"id":"DAY-6-NCRP","in":{"gross":10000,"ncrp_reported":"2027-02-07"},"out":{"compensation":0,"outcome":"NOT_ELIGIBLE","reason":"late_or_missing_ncrp_report"}},
+  {"id":"NO-NCRP","in":{"gross":10000,"ncrp_reported":null},"out":{"compensation":0,"outcome":"NOT_ELIGIBLE","reason":"late_or_missing_ncrp_report"}},
+  {"id":"SECOND-CLAIM","in":{"gross":10000,"prior_compensation":true},"out":{"compensation":0,"outcome":"NOT_ELIGIBLE","reason":"already_compensated"}},
+  {"id":"COMPANY","in":{"gross":10000,"person":"company"},"out":{"compensation":0,"outcome":"NOT_ELIGIBLE","reason":"not_an_individual"}},
+  {"id":"SOLE-PROP","in":{"gross":10000,"person":"sole_proprietor"},"out":{"compensation":8500}},
+  {"id":"FULL-RECOVERY","in":{"gross":10000,"recovery_before":10000},"out":{"compensation":0,"outcome":"NOT_ELIGIBLE","reason":"no_net_loss"}},
+  {"id":"BEFORE-2027","in":{"gross":10000,"occurred":"2026-12-31","bank_reported":"2027-01-01","ncrp_reported":"2027-01-01"},"out":{"outcome":"OUT_OF_SCOPE"}},
+  {"id":"LAST-DAY","in":{"gross":10000,"occurred":"2027-12-31","bank_reported":"2028-01-02","ncrp_reported":"2028-01-02"},"out":{"compensation":8500}},
+  {"id":"UNCLEAR-LAST-DAY","in":{"gross":10000,"occurred":"2028-01-01","bank_reported":"2028-01-02","ncrp_reported":"2028-01-02"},"out":{"outcome":"OFFICER_REVIEW"}},
+  {"id":"BANK-FAULT-LATE","in":{"gross":80000,"category":"bank_negligence","bank_reported":"2027-03-20"},"out":{"outcome":"ZERO_LIABILITY","reversal":80000}},
+  {"id":"THIRD-PARTY-DAY-5","in":{"gross":80000,"category":"third_party_breach","bank_reported":"2027-02-06"},"out":{"outcome":"ZERO_LIABILITY","reversal":80000}},
+  {"id":"THIRD-PARTY-DAY-6","in":{"gross":80000,"category":"third_party_breach","bank_reported":"2027-02-07"},"out":{"outcome":"OFFICER_REVIEW"}},
+  {"id":"COERCION","in":{"gross":30000,"category":"coercion"},"out":{"outcome":"OFFICER_REVIEW"}}
+ ],
+ "deadlines": [
+  {"received":"2027-02-03","cross_border":false,"respond_by":"2027-03-20"},
+  {"received":"2027-02-03","cross_border":true,"respond_by":"2027-04-04"}
+ ]
+}

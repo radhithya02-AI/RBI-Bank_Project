@@ -1,0 +1,23 @@
+[project]
+name = "fraud-claims-agent"
+version = "0.1.0"
+description = "Demo that helps a bank officer handle online-fraud complaints under RBI's 2027 rules. Synthetic data."
+requires-python = ">=3.12"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend", "."]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+src = ["backend", "."]
+extend-exclude = ["frontend", ".claude"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "ANN", "D100", "D104"]
+ignore = ["E501"]  # the formatter wraps code; long plain-language strings stay readable on one line
+
+[tool.ruff.lint.per-file-ignores]
+"backend/tests/*" = ["ANN", "D"]
