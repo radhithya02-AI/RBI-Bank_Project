@@ -105,6 +105,14 @@ class PriorClaim(Base):
 # ---- Case records (one set per workspace) ----
 
 
+class Visitor(Base):
+    """One demo visitor's workspace, and the real day it was opened. Used for the daily reset."""
+
+    __tablename__ = "visitors"
+    workspace: Mapped[str] = mapped_column(String(40), primary_key=True)
+    arrived_on: Mapped[date] = mapped_column(index=True)
+
+
 class Case(Base):
     """One complaint. The id is "workspace:number", so it is unique across visitors."""
 

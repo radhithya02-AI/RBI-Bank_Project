@@ -26,3 +26,12 @@ jobs:
       - run: npx playwright install --with-deps chromium
         working-directory: frontend
       - run: make e2e # builds the website first
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t fraud-claims-agent .
+      - run: docker run -d --name demo -p 8000:8000 fraud-claims-agent
+      - run: python3 scripts/smoke.py http://127.0.0.1:8000
+      - if: failure()
+        run: docker logs demo

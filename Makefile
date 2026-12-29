@@ -2,7 +2,7 @@
 PYTHON ?= python3.12
 BIN := .venv/bin
 
-.PHONY: setup dev test e2e eval lint build
+.PHONY: setup dev start test e2e eval lint build
 
 setup:
 	$(PYTHON) -m venv .venv
@@ -12,6 +12,10 @@ setup:
 # Two servers: the API on port 8000 and the website on http://localhost:5173
 dev:
 	(cd backend && ../$(BIN)/uvicorn app.api.main:app --reload --port 8000) & (cd frontend && npm run dev); kill %1
+
+# The finished website and the API together, on http://localhost:8000. Run `make build` first
+start:
+	cd backend && ../$(BIN)/uvicorn app.api.main:app --port 8000
 
 test:
 	$(BIN)/pytest -q -n auto

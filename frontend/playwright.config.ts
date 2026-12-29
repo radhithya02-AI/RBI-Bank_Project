@@ -25,7 +25,7 @@ export default defineConfig({
     command: `../.venv/bin/uvicorn app.api.main:app --port ${PORT}`,
     cwd: "../backend",
     url: `http://127.0.0.1:${PORT}/api/health`,
-    env: { DATABASE_URL: `sqlite:///${join(process.env.E2E_FOLDER, "e2e.db")}`, LLM_API_KEY: "" },
+    env: { DATABASE_URL: `sqlite:///${join(process.env.E2E_FOLDER, "e2e.db")}`, LLM_API_KEY: "", RATE_LIMIT_PER_MINUTE: "100000" },
     timeout: 60_000,
   },
 });

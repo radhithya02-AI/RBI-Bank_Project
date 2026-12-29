@@ -20,9 +20,11 @@ from app.bank.models import (
     LoginEvent,
     PriorClaim,
     Transaction,
+    Visitor,
     to_paise,
 )
 from app.bank.stories import STORIES, Story
+from app.clock import INDIA
 from app.db import Base, engine, session
 from app.privacy import mask
 from app.rules.deadlines import respond_by
@@ -238,6 +240,7 @@ def open_workspace(db: Session, workspace: str) -> None:
     """Give a new visitor their own copy of the 12 story cases. Does nothing the second time."""
     if db.scalar(select(Case.id).where(Case.workspace == workspace).limit(1)):
         return
+    db.add(Visitor(workspace=workspace, arrived_on=datetime.now(INDIA).date()))
     for index, story in enumerate(STORIES):
         master = db.get_one(Case, f"{SHARED}:{story_number(index)}")
         account = db.get_one(Account, master.account_id)

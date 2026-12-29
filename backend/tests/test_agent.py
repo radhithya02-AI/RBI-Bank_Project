@@ -310,3 +310,14 @@ def test_the_officer_can_act_only_after_the_agent_has_paused(bank, monkeypatch):
     service.start(RAVI)
     assert seen == ["working"]
     assert load(RAVI).status == "waiting_officer"
+
+
+def test_secrets_never_reach_any_saved_file(bank, tmp_path):
+    """The checkpointer saves the agent's whole state, so notes and answers must be masked before it."""
+    service.start(RAVI)
+    ask = OfficerInput(action="ask", note="Is 4111 1111 1111 1234 your card number?")
+    service.act(RAVI, ask)
+    service.answer(RAVI, {"text": "Yes, and my OTP is 739154"})
+    saved = b"".join(p.read_bytes() for p in tmp_path.iterdir())
+    for secret in (b"482913", b"739154", b"4111 1111 1111 1234"):
+        assert secret not in saved
