@@ -111,3 +111,17 @@ def test_the_check_catches_wrong_letters(old, new):
 def test_the_check_catches_a_promise_when_nothing_is_due():
     c = context(prior_compensation=True)
     assert check_letter(template_letter(c) + " Your claim has been approved.", c)
+
+
+@pytest.mark.parametrize(
+    ("text", "installed", "denies"),
+    [
+        ("He made me install an app.", True, False),
+        ("I did not install any app.", False, True),
+        ("I did not share the OTP, but I installed AnyDesk.", True, False),
+        ("Money is gone.", False, False),
+    ],
+)
+def test_app_statements(text, installed, denies):
+    facts = OfflineProvider().extract(text, date(2027, 2, 10))
+    assert (facts.installed_app, facts.denies_app) == (installed, denies)

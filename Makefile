@@ -2,7 +2,7 @@
 PYTHON ?= python3.12
 BIN := .venv/bin
 
-.PHONY: setup dev test e2e lint build
+.PHONY: setup dev test e2e eval lint build
 
 setup:
 	$(PYTHON) -m venv .venv
@@ -19,6 +19,11 @@ test:
 # Browser tests against the built website
 e2e: build
 	cd frontend && npm run e2e -- --trace off
+
+# 50 cases in offline mode, then the report in docs/EVAL_REPORT.md
+eval:
+	PYTHONPATH=backend:. $(BIN)/python -m evals.run
+	PYTHONPATH=backend:. $(BIN)/python -m evals.report
 
 lint:
 	$(BIN)/ruff check .

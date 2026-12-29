@@ -6,8 +6,8 @@
 | 2. Bank data and tools | Done | #2 |
 | 3. Agent | Done | #3 |
 | 4. Website | Done | #4 |
-| 5. Testing | Next | |
-| 6. Launch pack | Not started | |
+| 5. Testing | Done, live run waits for a key | #5 |
+| 6. Launch pack | Next | |
 
 ## Phase 1: Rules
 - `backend/app/rules/`: engine, eight compensation conditions, funding split, recovery after compensation, deadlines and paragraph summaries.
@@ -33,3 +33,9 @@
 - Browser tests in `frontend/e2e/` cover both sides, the keyboard, a phone screen, sideways scrolling, console errors and automatic accessibility checks (axe) on every page.
 - Design audit, direction and tokens are in `docs/DESIGN.md`. Screenshots were checked at 1440 and 390 pixels.
 - Found by the browser tests and fixed: an unhelpful message when the officer had not confirmed the loss is genuine, and the banner sitting outside the page's landmarks.
+
+## Phase 5: Testing
+- `evals/`: 50 cases. The expected results were committed before the runner existed.
+- `make eval` runs them in about 15 seconds and writes `docs/EVAL_REPORT.md`, with every failure listed.
+- First run 45 of 50 on rules accuracy. Three real bugs fixed, now 48 of 50. The other two are left and explained in the report.
+- `.github/workflows/live-eval.yml` runs the same cases with the AI model. Not run yet: it needs the owner's key.
