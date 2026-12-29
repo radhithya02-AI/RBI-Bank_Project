@@ -37,3 +37,12 @@ Ordinary technical choices, with the reason. Newest phase at the bottom.
 - **BM25 is written out in one short file**, so there is no extra library and it can be explained line by line. No embeddings: nothing so far shows they would help.
 - **A model failure of any kind**, including a refusal or the daily limit, switches that one step to offline mode and says so on the case. No second model is called.
 - **Low effort setting** for the model: extraction and short letters do not need long reasoning. To be checked in the live evaluation.
+
+## Phase 4: Website
+- **One server.** FastAPI serves both the API and the built website, so there is one thing to deploy and no cross-site setup.
+- **Visitors are told apart by a random cookie.** No sign-up, no names.
+- **The public checker calls the rules engine only.** It saves nothing and uses no AI. Its titles say "may", because the bank still has to establish that the loss is genuine.
+- **The officer sees a preview** from the rules engine for each choice. Approving calculates it again, so the page is never trusted.
+- **Money travels as text**, because JavaScript numbers can lose paise.
+- **TypeScript 6**, because the lint tool does not support version 7 yet.
+- **Rule search keeps only close matches.** Paragraphs that score under 40% of the best hit are left out. Officers saw unrelated paragraphs before.

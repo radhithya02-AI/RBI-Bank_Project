@@ -8,6 +8,15 @@ OUTCOME_TEXT = {
     "OUT_OF_SCOPE": "These rules do not cover this case",
 }
 
+# The public checker only estimates, so its titles promise nothing.
+PUBLIC_TITLE = {
+    "ELIGIBLE": "You may be owed compensation",
+    "NOT_ELIGIBLE": "Compensation is unlikely",
+    "ZERO_LIABILITY": "Your bank may have to return the full amount",
+    "OFFICER_REVIEW": "Your bank has to decide this case",
+    "OUT_OF_SCOPE": "These rules do not cover this case",
+}
+
 REASON_TEXT = {
     "all_conditions_met": "All eight conditions for small-value compensation are met.",
     "bank_negligence": "The bank did not meet its own duties, so the customer has no liability.",

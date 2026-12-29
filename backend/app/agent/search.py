@@ -14,6 +14,7 @@ from app.rules.paragraphs import PARAGRAPHS
 
 K1 = 1.5  # how quickly repeated words stop adding to the score
 B = 0.75  # how much long paragraphs are held back
+KEEP_ABOVE = 0.4  # drop a paragraph that scores under 40% of the best one, because it is only noise
 
 STOP_WORDS = set(
     [
@@ -105,7 +106,8 @@ class RuleSearch:
         """The best matching paragraphs, highest score first."""
         words = _words(query)
         scores = {doc: self._score(words, doc) for doc in self.documents}
-        best = sorted((d for d in scores if scores[d] > 0), key=lambda d: (-scores[d], d))[:top]
+        floor = max(scores.values()) * KEEP_ABOVE
+        best = sorted((d for d in scores if scores[d] > floor), key=lambda d: (-scores[d], d))[:top]
         return [Found(**PARAGRAPHS[d].model_dump(), score=round(scores[d], 2)) for d in best]
 
 

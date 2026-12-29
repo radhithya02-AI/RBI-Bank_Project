@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from sqlalchemy import select
 
-from app.agent import evidence, service
+from app.agent import evidence, records, service
 from app.agent.facts import Draft
 from app.agent.offline import OfflineProvider
 from app.agent.review import CannotApprove, OfficerInput
@@ -285,3 +285,28 @@ def test_crash_recovery(bank):
         db.get_one(Case, RAVI).status = "working"
     service.recover_interrupted()
     assert load(RAVI).status == "new"
+
+
+def test_crash_recovery_returns_a_paused_case_to_the_officer(bank):
+    service.start(RAVI)
+    with session() as db:
+        db.get_one(Case, RAVI).status = "working"
+    service.recover_interrupted()
+    assert load(RAVI).status == "waiting_officer"
+    service.act(RAVI, APPROVE)
+    assert load(RAVI).status == "closed"
+
+
+def test_the_officer_can_act_only_after_the_agent_has_paused(bank, monkeypatch):
+    """Found by the browser tests: a fast officer could act while the agent was still finishing."""
+    seen = []
+    original = records.save_result
+
+    def save_and_look(case_id: str, state: dict) -> None:
+        original(case_id, state)
+        seen.append(load(case_id).status)
+
+    monkeypatch.setattr(records, "save_result", save_and_look)
+    service.start(RAVI)
+    assert seen == ["working"]
+    assert load(RAVI).status == "waiting_officer"

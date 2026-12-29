@@ -6,6 +6,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
+from app.rules.compensation import rs
 from app.rules.deadlines import compensation_due, shadow_reversal_due
 from app.rules.engine import decide
 from app.rules.paragraphs import PARAGRAPHS, SOURCE_URL
@@ -87,3 +88,12 @@ def test_compensation_is_explained_step_by_step():
 def test_other_dates():
     assert shadow_reversal_due(date(2027, 2, 3)) == date(2027, 2, 8)
     assert compensation_due(date(2027, 2, 3)) == date(2027, 2, 8)
+
+
+@pytest.mark.parametrize(
+    ("amount", "text"),
+    [("0", "Rs 0"), ("999", "Rs 999"), ("25000", "Rs 25,000"), ("125000", "Rs 1,25,000")]
+    + [("12345678.5", "Rs 1,23,45,678.50"), ("1000000000", "Rs 1,00,00,00,000")],
+)
+def test_amounts_use_indian_digit_groups(amount: str, text: str) -> None:
+    assert rs(Decimal(amount)) == text

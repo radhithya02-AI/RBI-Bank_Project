@@ -32,6 +32,7 @@ from app.agent.search import rules_for_case
 from app.agent.selfcheck import check_letter
 from app.privacy import mask
 from app.rules.models import Decision
+from app.rules.reasons import OUTCOME_TEXT, REASON_TEXT
 from app.tools.client import call_tool
 
 MAX_DRAFTS = 2  # the first try and one retry
@@ -79,6 +80,10 @@ def _note(state: State, job: str, mode: str, warning: str | None) -> dict:
     }
 
 
+def _count(items: list, name: str) -> str:
+    return f"{len(items)} {name}{'' if len(items) == 1 else 's'}"
+
+
 def _received(state: State) -> date:
     return datetime.fromisoformat(state["case"]["received_at"]).date()
 
@@ -109,7 +114,7 @@ def collect_evidence(state: State) -> State:
     if e.loss_after_report:
         channel = next(p.channel for p in e.payments if p.after_report)
         call_tool("block_channel_demo", case_id=state["case_id"], channel=channel)
-    detail = f"{len(e.payments)} disputed payments, {len(e.signals)} points of evidence"
+    detail = f"{_count(e.payments, 'disputed payment')}, {_count(e.signals, 'point')} of evidence"
     if e.missing:
         detail += f". Missing: {', '.join(e.missing)}"
     records.log(state["case_id"], "agent", "Evidence collected", detail)
@@ -130,7 +135,12 @@ def apply_rules(state: State) -> State:
     e = Evidence(**state["evidence"])
     decision = decide_case(e, state["case"], state["suggestion"]["category"], bona_fide=bool(e.payments))
     context = letter_context(e, state["case"], decision, [f["id"] for f in state["found"]])
-    records.log(state["case_id"], "agent", "Rules applied", f"{decision.outcome}: {decision.reason}")
+    records.log(
+        state["case_id"],
+        "agent",
+        "Rules applied",
+        f"{OUTCOME_TEXT[decision.outcome]}. {REASON_TEXT[decision.reason]}",
+    )
     return {"decision": decision.model_dump(mode="json"), "context": context.model_dump(mode="json")}
 
 

@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+
+/* Design tokens. Pages use these names, never one-off values. See docs/DESIGN.md. */
+@theme {
+  --color-*: initial;
+  --color-paper: #f4f6f2; /* public pages: ledger paper */
+  --color-desk: #fafafa; /* officer pages: neutral */
+  --color-surface: #ffffff;
+  --color-raised: #f1f2f0;
+  --color-ink: #18201b;
+  --color-ink-2: #48524c;
+  --color-ink-3: #626b65;
+  --color-line: #18201b1a;
+  --color-line-strong: #18201b80;
+  --color-margin: #d9a29b; /* the red margin line of a ledger page */
+  --color-accent: #0f5c46;
+  --color-accent-deep: #0a4535;
+  --color-accent-soft: #e3eee9;
+  --color-warn: #8a5200;
+  --color-warn-soft: #faf0dd;
+  --color-bad: #b42318;
+  --color-bad-soft: #fbeae8;
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.75rem;
+  --text-section: 1.25rem;
+  --text-section--line-height: 1.75rem;
+  --text-title: 2rem;
+  --text-title--line-height: 2.375rem;
+  --text-hero: 3.5rem;
+  --text-hero--line-height: 3.75rem;
+
+  --radius-*: initial;
+  --radius-tag: 0.25rem;
+  --radius-control: 0.5rem;
+  --radius-card: 0.875rem;
+
+  --shadow-*: initial;
+  --shadow-slip: 0 1px 2px #18201b0d, 0 8px 24px #18201b0f;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-body text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+  h1:focus,
+  h2:focus {
+    outline: none;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-medium text-balance;
+  }
+  p {
+    @apply text-pretty;
+  }
+  button,
+  summary,
+  label:has(input) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

@@ -9,6 +9,7 @@ from app.clock import demo_now, demo_today
 from app.db import session
 from app.privacy import mask
 from app.rules.models import Decision
+from app.rules.reasons import OUTCOME_TEXT
 
 
 def log(case_id: str, actor: str, action: str, detail: str = "") -> None:
@@ -18,12 +19,11 @@ def log(case_id: str, actor: str, action: str, detail: str = "") -> None:
 
 
 def save_result(case_id: str, state: dict) -> None:
-    """Store what the agent prepared."""
+    """Store what the agent prepared. The status changes later, once the graph has really paused."""
     keep = ("facts", "evidence", "found", "suggestion", "decision", "draft", "check_log", "warnings", "modes")
     with session() as db:
         case = db.get_one(Case, case_id)
         case.result = {k: state[k] for k in keep}
-        case.status = "waiting_officer"
 
 
 def add_answer(case_id: str, answer: dict) -> None:
@@ -63,7 +63,7 @@ def finish(
         action = "Officer took the case over by hand" if decision is None else "Officer approved the decision"
         detail = mask(officer.note)
         if decision:
-            detail = f"{decision.outcome}: {decision.reason}. {detail}".strip()
+            detail = f"{OUTCOME_TEXT[decision.outcome]}. {detail}".strip()
             if decision.compensation:
                 db.add(
                     PriorClaim(

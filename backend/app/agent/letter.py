@@ -36,7 +36,7 @@ def _result_lines(c: LetterContext) -> list[str]:
     if d.outcome == "ELIGIBLE":
         lines = [
             f"We will pay you compensation of {rs(d.compensation)} [76T].",
-            f"{reason} This is the lower of 85% of your net loss and Rs 25,000.",
+            f"This is the lower of 85% of your net loss and Rs 25,000. {reason}",
         ]
         if d.recovery:
             lines.append(
